@@ -14,10 +14,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.demirelint.yorunge.R
 
 @Composable
-fun YorungeUygulamasi() {
+fun YorungeUygulamasi(model: YorungeViewModel) {
+    val durum by model.durum.collectAsStateWithLifecycle()
     // Ekran döndüğünde açık olan bilgi penceresini koru.
     var bilgiAcik by rememberSaveable { mutableStateOf(false) }
     Column(
@@ -34,6 +36,28 @@ fun YorungeUygulamasi() {
             fontWeight = FontWeight.Bold
         )
         Spacer(Modifier.height(32.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            durum.uydular.forEach { uydu ->
+                FilterChip(
+                    selected = durum.seciliNo == uydu.no,
+                    onClick = { model.uyduSec(uydu.no) },
+                    label = { Text(uydu.ad) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        labelColor = MaterialTheme.colorScheme.onSurface,
+                        selectedContainerColor = MaterialTheme.colorScheme.primary,
+                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+                    )
+                )
+            }
+        }
+        val konum = durum.konum
+        if (konum != null) {
+            Text(stringResource(R.string.ozet, konum.irtifaKm, konum.hizKmSn),
+                color = MaterialTheme.colorScheme.onBackground)
+        } else if (durum.okumaHatasi || durum.secili != null) {
+            Text(stringResource(R.string.hesap_hatasi), color = MaterialTheme.colorScheme.error)
+        }
+        Spacer(Modifier.height(16.dp))
         Button(onClick = { bilgiAcik = true }) { Text(stringResource(R.string.turler)) }
     }
     if (bilgiAcik) YorungeTurleri { bilgiAcik = false }

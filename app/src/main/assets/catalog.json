@@ -1,0 +1,31 @@
+[
+  {
+    "no": 25544,
+    "ad": "ISS",
+    "grup": "Uzay istasyonları",
+    "tur": "LEO",
+    "kurum": "Uluslararası ortaklık",
+    "tarih": "20.11.1998",
+    "gorev": "İnsanlı yaşam ve mikro yerçekimi deneyleri için yörüngede bir laboratuvar sağlamak.",
+    "digerAdlar": [
+      "Zarya",
+      "Uluslararası Uzay İstasyonu",
+      "International Space Station"
+    ],
+    "kaynak": "https://www.nasa.gov/international-space-station/zarya-module/"
+  },
+  {
+    "no": 51850,
+    "ad": "GOES-18",
+    "grup": "Meteoroloji",
+    "tur": "GEO",
+    "kurum": "NOAA",
+    "tarih": "01.03.2022",
+    "gorev": "Pasifik ve Amerika'nın batısındaki hava olaylarını aynı bölge üzerinden izlemek.",
+    "digerAdlar": [
+      "GOES-T",
+      "GOES West"
+    ],
+    "kaynak": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+  }
+]

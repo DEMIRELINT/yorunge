@@ -5,10 +5,21 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.demirelint.yorunge.data.UyduDeposu
 import com.demirelint.yorunge.ui.YorungeTemasi
 import com.demirelint.yorunge.ui.YorungeUygulamasi
+import com.demirelint.yorunge.ui.YorungeViewModel
 
 class MainActivity : ComponentActivity() {
+    private val model by viewModels<YorungeViewModel> {
+        viewModelFactory {
+            initializer { YorungeViewModel(UyduDeposu(applicationContext)) }
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Koyu zemin üzerinde sistem simgeleri açık renkte kalmalı.
@@ -16,7 +27,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(statusBarStyle = cubuk, navigationBarStyle = cubuk)
         setContent {
             YorungeTemasi {
-                YorungeUygulamasi()
+                YorungeUygulamasi(model)
             }
         }
     }
