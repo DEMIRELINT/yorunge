@@ -12,12 +12,14 @@ class AcilisTesti {
     fun uyduSecimiSayilariDegistirir() {
         ekran.waitUntil(5000) { ekran.onAllNodesWithText("ISS").fetchSemanticsNodes().isNotEmpty() }
         ekran.onNodeWithText("Uydu ara").performClick()
+        ekran.onNode(hasSetTextAction()).performTextReplacement("goes 18")
         ekran.onNodeWithText("GOES-18").performClick()
         ekran.waitUntil(5000) {
             ekran.onAllNodes(hasText("35.", substring = true) and hasText(" km", substring = true))
                 .fetchSemanticsNodes().isNotEmpty()
         }
         ekran.onNodeWithText("Uydu ara").performClick()
+        ekran.onNode(hasSetTextAction()).performTextReplacement("25544")
         ekran.onNodeWithText("ISS").performClick()
         ekran.onNodeWithText("km/s", substring = true).assertIsDisplayed()
     }

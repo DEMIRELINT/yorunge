@@ -7,6 +7,16 @@ bir Android uygulamasıdır. Dünya'yı tek parmakla döndürün, iki parmakla
 yakınlaştırın. Uydu seçtiğinizde yörünge, irtifa ve hız aynı ana göre gösterilir.
 Hedef simgesi seçili uyduyu tekrar kadraja getirir. Konumlar tahminidir.
 
+## Katalog ve favoriler
+
+**Uydu ara** ekranında 30 uyduyu ad, alternatif ad, NORAD numarası veya kuruluş
+ile arayın. Görev ve yörünge filtrelerini birlikte kullanabilirsiniz. Örneğin
+Meteoroloji ve GEO seçimi GOES-18 ile GOES-19'u gösterir. Yıldızladığınız
+uyduların numaraları cihazda saklanır.
+
+Paneli yukarı çekin veya ok düğmesine dokunun. Ayrıntıda görevi, koordinatları,
+yaklaşık tur süresini ve hesabın dayandığı referans zamanını inceleyin.
+
 ## Zaman kontrolü
 
 - Duraklatıp başka bir uydu seçerek iki konumu aynı an için karşılaştırın.
@@ -21,6 +31,7 @@ Hedef simgesi seçili uyduyu tekrar kadraja getirir. Konumlar tahminidir.
 - Android Gradle Plugin 8.11.1, Gradle 8.14
 - Android 8.0 (API 26) ve üzeri, OpenGL ES 2.0
 - SGP4 ile cihazda hesaplama, JSON ile çevrimdışı başlangıç
+- Favoriler için Jetpack DataStore
 
 ## Kurulum ve çalıştırma
 
@@ -65,8 +76,9 @@ Windows'ta `./gradlew` yerine `gradlew.bat` kullanın.
   16 Aralık 2026 tarihli [TLE listesinden](https://db.satnogs.org/api/tle/?format=json)
   seçilen alanlar ve kayıtlar aynı lisansla `orbits.json` dosyasına aktarıldı.
   Testlerde 3 Kasım 2026 arşivinden de iki kayıt kullanıldı.
-  Asıl yörünge verileri [Space-Track.org](https://www.space-track.org/) üzerinden
-  USSPACECOM tarafından sağlandı. Görev kaynakları `catalog.json` içinde bulunur.
+  İTÜpSAT1 verisinin kaynağı CalPoly'dir. Diğer kayıtlar
+  [Space-Track.org](https://www.space-track.org/) üzerinden USSPACECOM
+  tarafından sağlandı. Görev kaynakları `catalog.json` içinde bulunur.
 - [A. Holinch SGP4](https://github.com/aholinch/sgp4) Java uygulaması
   ve doğrulama örneği [Unlicense](app/src/main/assets/SGP4-LICENSE.txt)
   kapsamındadır. `sgp4` paketinde boşluklar düzenlendi ve TLE tarihleri

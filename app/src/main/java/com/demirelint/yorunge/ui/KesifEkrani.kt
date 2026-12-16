@@ -1,11 +1,14 @@
 package com.demirelint.yorunge.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -14,47 +17,57 @@ import com.demirelint.yorunge.R
 import com.demirelint.yorunge.globe.Kure
 
 @Composable
-fun KesifEkrani(durum: EkranDurumu, model: YorungeViewModel, bilgiAc: () -> Unit) {
+fun KesifEkrani(durum: EkranDurumu, model: YorungeViewModel, ara: () -> Unit, bilgiAc: () -> Unit) {
+    var ayrinti by rememberSaveable(durum.seciliNo) { mutableStateOf(false) }
+    BackHandler(ayrinti) { ayrinti = false }
     Column(Modifier.fillMaxSize()) {
+        KesifBasligi(ara, bilgiAc)
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val genis = maxWidth >= 620.dp && maxWidth > maxHeight
+            val panelGenisligi = (maxWidth * 0.42f).coerceIn(310.dp, 430.dp)
+            val sinir = if (ayrinti) maxHeight * 0.77f else maxHeight * 0.65f
+            if (genis) {
+                Row {
+                    Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxHeight())
+                    UyduPaneli(durum, model, ayrinti, { ayrinti = it },
+                        Modifier.width(panelGenisligi).align(Alignment.Bottom))
+                }
+            } else {
+                Column {
+                    Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxWidth())
+                    UyduPaneli(durum, model, ayrinti, { ayrinti = it },
+                        Modifier.fillMaxWidth().heightIn(max = sinir))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun KesifBasligi(ara: () -> Unit, bilgiAc: () -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val dar = maxWidth < 360.dp || LocalDensity.current.fontScale > 1.15f
         Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp).heightIn(min = 64.dp),
             verticalAlignment = Alignment.CenterVertically) {
             Image(painterResource(R.drawable.yorunge), null, Modifier.size(38.dp))
             Spacer(Modifier.width(9.dp))
             Text(stringResource(R.string.app_name), Modifier.weight(1f),
-                style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            var ara by remember { mutableStateOf(false) }
-            Box {
-                TextButton(onClick = { ara = true }, colors = ButtonDefaults.textButtonColors(
-                    contentColor = MaterialTheme.colorScheme.onSurface
-                )) {
+                style = if (dar) MaterialTheme.typography.titleLarge else MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold)
+            if (dar) {
+                IconButton(onClick = ara) {
+                    Icon(painterResource(R.drawable.ara), stringResource(R.string.ara))
+                }
+            } else {
+                TextButton(onClick = ara, colors = ButtonDefaults.textButtonColors(
+                    contentColor = MaterialTheme.colorScheme.onSurface)) {
                     Icon(painterResource(R.drawable.ara), null)
                     Spacer(Modifier.width(7.dp))
                     Text(stringResource(R.string.ara), style = MaterialTheme.typography.titleMedium)
                 }
-                DropdownMenu(expanded = ara, onDismissRequest = { ara = false }) {
-                    durum.uydular.forEach { uydu ->
-                        DropdownMenuItem(text = { Text(uydu.ad) }, onClick = {
-                            model.uyduSec(uydu.no)
-                            ara = false
-                        })
-                    }
-                }
             }
             IconButton(onClick = bilgiAc) {
                 Icon(painterResource(R.drawable.bilgi), stringResource(R.string.turler))
-            }
-        }
-        BoxWithConstraints(Modifier.fillMaxSize()) {
-            if (maxWidth >= 620.dp && maxWidth > maxHeight) {
-                Row {
-                    Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxHeight())
-                    UyduPaneli(durum, model, Modifier.width(326.dp).align(Alignment.CenterVertically))
-                }
-            } else {
-                Column {
-                    Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxWidth())
-                    UyduPaneli(durum, model, Modifier.fillMaxWidth().heightIn(max = this@BoxWithConstraints.maxHeight * 0.65f))
-                }
             }
         }
     }

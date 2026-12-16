@@ -37,7 +37,7 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
     var kamera by rememberSaveable(stateSaver = kameraKaydi) {
         mutableStateOf(durum.konum?.let { Kamera.odak(it, durum.iz) } ?: Kamera(0f, 0f, 0.88f))
     }
-    var sonSecim by rememberSaveable { mutableIntStateOf(durum.seciliNo) }
+    var sonSecim by rememberSaveable { mutableIntStateOf(durum.odakSayisi) }
     var odakIstendi by remember { mutableStateOf(false) }
     var dokunma by remember { mutableIntStateOf(0) }
     var yakinlar by remember { mutableStateOf(emptyList<Int>()) }
@@ -45,9 +45,9 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
     val sec by rememberUpdatedState(uyduSec)
     val aciklama = stringResource(R.string.kure)
 
-    LaunchedEffect(durum.seciliNo, odakIstendi, dokunma) {
-        if (sonSecim == durum.seciliNo && !odakIstendi) return@LaunchedEffect
-        sonSecim = durum.seciliNo
+    LaunchedEffect(durum.odakSayisi, odakIstendi, dokunma) {
+        if (sonSecim == durum.odakSayisi && !odakIstendi) return@LaunchedEffect
+        sonSecim = durum.odakSayisi
         val bas = kamera
         val son = durum.konum?.let { Kamera.odak(it, durum.iz) } ?: return@LaunchedEffect
         val fark = son.boylam - bas.boylam

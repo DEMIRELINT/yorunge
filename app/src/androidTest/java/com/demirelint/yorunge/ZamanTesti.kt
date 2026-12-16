@@ -22,6 +22,7 @@ class ZamanTesti {
         ekran.onNodeWithContentDescription("Üç boyutlu Dünya", substring = true)
             .performTouchInput { swipeLeft() }
         ekran.onNodeWithText("Uydu ara").performClick()
+        ekran.onNode(hasSetTextAction()).performTextReplacement("goes 18")
         ekran.onNodeWithText("GOES-18").performClick()
         bekle("Meteoroloji")
         ekran.onNodeWithText(saat).assertIsDisplayed()

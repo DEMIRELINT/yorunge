@@ -12,7 +12,114 @@
       "Uluslararası Uzay İstasyonu",
       "International Space Station"
     ],
-    "kaynak": "https://www.nasa.gov/international-space-station/zarya-module/"
+    "kaynak": "https://www.nasa.gov/international-space-station/zarya-module/",
+    "tamAd": "Uluslararası Uzay İstasyonu"
+  },
+  {
+    "no": 48274,
+    "ad": "Tiangong",
+    "grup": "Uzay istasyonları",
+    "tur": "LEO",
+    "kurum": "Çin",
+    "tarih": "29.04.2021",
+    "gorev": "Mürettebatın yörüngede yaşamasına ve bilimsel deneyler yürütmesine olanak vermek.",
+    "digerAdlar": [
+      "CSS",
+      "Tianhe",
+      "Çin Uzay İstasyonu"
+    ],
+    "kaynak": "https://en.cmse.gov.cn/news/202105/t20210528_48002.html",
+    "tamAd": "Çin Uzay İstasyonu"
+  },
+  {
+    "no": 39084,
+    "ad": "Landsat 8",
+    "grup": "Yer gözlemi",
+    "tur": "LEO",
+    "kurum": "NASA ve USGS",
+    "tarih": "11.02.2013",
+    "gorev": "Tarım alanları, ormanlar ve kentlerin değişimini görüntülemek.",
+    "digerAdlar": [],
+    "kaynak": "https://science.nasa.gov/mission/landsat-8/"
+  },
+  {
+    "no": 49260,
+    "ad": "Landsat 9",
+    "grup": "Yer gözlemi",
+    "tur": "LEO",
+    "kurum": "NASA ve USGS",
+    "tarih": "27.09.2021",
+    "gorev": "Kara yüzeyini görünür ve kızılötesi ışıkta izleyerek Landsat arşivini sürdürmek.",
+    "digerAdlar": [],
+    "kaynak": "https://science.nasa.gov/mission/landsat-9/"
+  },
+  {
+    "no": 33492,
+    "ad": "GOSAT",
+    "grup": "Yer gözlemi",
+    "tur": "LEO",
+    "kurum": "Japonya",
+    "tarih": "23.01.2009",
+    "gorev": "Atmosferdeki karbondioksit ve metan dağılımını ölçmek.",
+    "digerAdlar": [
+      "IBUKI"
+    ],
+    "kaynak": "https://earth.jaxa.jp/en/research/projects/gosat/index.html"
+  },
+  {
+    "no": 27424,
+    "ad": "Aqua",
+    "grup": "Yer gözlemi",
+    "tur": "LEO",
+    "kurum": "NASA",
+    "tarih": "04.05.2002",
+    "gorev": "Su buharı, bulutlar ve yağış üzerinden Dünya'nın su döngüsünü incelemek.",
+    "digerAdlar": [],
+    "kaynak": "https://science.nasa.gov/mission/aqua/"
+  },
+  {
+    "no": 58928,
+    "ad": "PACE",
+    "grup": "Yer gözlemi",
+    "tur": "LEO",
+    "kurum": "NASA",
+    "tarih": "08.02.2024",
+    "gorev": "Okyanus rengini, mikroskobik deniz canlılarını ve atmosferdeki parçacıkları incelemek.",
+    "digerAdlar": [],
+    "kaynak": "https://science.nasa.gov/mission/pace/"
+  },
+  {
+    "no": 40376,
+    "ad": "SMAP",
+    "grup": "Yer gözlemi",
+    "tur": "LEO",
+    "kurum": "NASA",
+    "tarih": "31.01.2015",
+    "gorev": "Toprak nemini ve yüzeyin donma veya çözülme durumunu belirlemek.",
+    "digerAdlar": [],
+    "kaynak": "https://science.nasa.gov/mission/smap/"
+  },
+  {
+    "no": 36508,
+    "ad": "CryoSat-2",
+    "grup": "Yer gözlemi",
+    "tur": "LEO",
+    "kurum": "ESA",
+    "tarih": "08.04.2010",
+    "gorev": "Deniz buzunun kalınlığını ve kutup buz örtülerindeki değişimleri ölçmek.",
+    "digerAdlar": [],
+    "kaynak": "https://esoc.esa.int/content/cryosat"
+  },
+  {
+    "no": 41240,
+    "ad": "Jason-3",
+    "grup": "Yer gözlemi",
+    "tur": "LEO",
+    "kurum": "ABD ve Avrupa ortaklığı",
+    "tarih": "17.01.2016",
+    "gorev": "Deniz yüzeyinin yüksekliğini ölçerek deniz seviyesi değişimini izlemek.",
+    "digerAdlar": [],
+    "kaynak": "https://science.nasa.gov/mission/jason-3/"
   },
   {
     "no": 51850,
@@ -27,5 +134,241 @@
       "GOES West"
     ],
     "kaynak": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+  },
+  {
+    "no": 60133,
+    "ad": "GOES-19",
+    "grup": "Meteoroloji",
+    "tur": "GEO",
+    "kurum": "NOAA",
+    "tarih": "25.06.2024",
+    "gorev": "Atlantik ve Amerika'nın doğusundaki fırtınaların gelişimini izlemek.",
+    "digerAdlar": [
+      "GOES-U",
+      "GOES East"
+    ],
+    "kaynak": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+  },
+  {
+    "no": 43013,
+    "ad": "NOAA-20",
+    "grup": "Meteoroloji",
+    "tur": "LEO",
+    "kurum": "NOAA",
+    "tarih": "18.11.2017",
+    "gorev": "Kutuplara yakın geçişlerle küresel hava tahminlerine gözlem sağlamak.",
+    "digerAdlar": [
+      "JPSS-1"
+    ],
+    "kaynak": "https://www.nesdis.noaa.gov/news/lift-noaas-jpss-1-heads-orbitnew-polar-satellite-will-improve-weather-forecasts-out-seven-days"
+  },
+  {
+    "no": 54234,
+    "ad": "NOAA-21",
+    "grup": "Meteoroloji",
+    "tur": "LEO",
+    "kurum": "NOAA",
+    "tarih": "10.11.2022",
+    "gorev": "Hava tahminleri için sıcaklık ve nemin atmosferdeki dağılımını ölçmek.",
+    "digerAdlar": [
+      "JPSS-2"
+    ],
+    "kaynak": "https://www.nesdis.noaa.gov/news/noaa-21-operational"
+  },
+  {
+    "no": 43689,
+    "ad": "Metop-C",
+    "grup": "Meteoroloji",
+    "tur": "LEO",
+    "kurum": "EUMETSAT",
+    "tarih": "07.11.2018",
+    "gorev": "Atmosfer, okyanus ve kara verileriyle hava tahminlerini desteklemek.",
+    "digerAdlar": [],
+    "kaynak": "https://blogs.esa.int/eolaunches/2018/11/07/metop-c-launched/"
+  },
+  {
+    "no": 28474,
+    "ad": "GPS BIIR-13",
+    "grup": "Konumlama",
+    "tur": "MEO",
+    "kurum": "ABD",
+    "tarih": "06.11.2004",
+    "gorev": "GPS alıcılarının konum ve zaman hesaplaması için sinyal sağlamak.",
+    "digerAdlar": [
+      "NAVSTAR 56",
+      "USA 180",
+      "GPS IIR-13"
+    ],
+    "kaynak": "https://www.gps.gov/space-segment"
+  },
+  {
+    "no": 38251,
+    "ad": "BeiDou 13",
+    "grup": "Konumlama",
+    "tur": "MEO",
+    "kurum": "Çin",
+    "tarih": "29.04.2012",
+    "gorev": "BeiDou sisteminde konum bulma ve zamanlama hizmetini desteklemek.",
+    "digerAdlar": [
+      "BDS-2 MEO-4",
+      "Compass M4"
+    ],
+    "kaynak": "https://igs.org/mgex/constellations/"
+  },
+  {
+    "no": 40315,
+    "ad": "GLONASS-K1",
+    "grup": "Konumlama",
+    "tur": "MEO",
+    "kurum": "Rusya",
+    "tarih": "30.11.2014",
+    "gorev": "GLONASS alıcılarına konumlama ve zaman bilgisi sağlamak.",
+    "digerAdlar": [
+      "Cosmos 2501",
+      "Kosmos 2501",
+      "GLONASS 802"
+    ],
+    "kaynak": "https://igs.org/mgex/metadata",
+    "tamAd": "GLONASS-K1 (Kosmos 2501)"
+  },
+  {
+    "no": 39152,
+    "ad": "TÜRKSAT-3USAT",
+    "grup": "Haberleşme",
+    "tur": "LEO",
+    "kurum": "Türkiye · İTÜ ve Türksat",
+    "tarih": "26.04.2013",
+    "gorev": "Amatör telsiz haberleşmesini ve küp uydu teknolojilerini yörüngede sınamak.",
+    "digerAdlar": [
+      "TURKSAT 3U"
+    ],
+    "kaynak": "https://usttl.itu.edu.tr/cubesats/turksat-3usat/"
+  },
+  {
+    "no": 60472,
+    "ad": "Connecta IoT-1",
+    "grup": "Haberleşme",
+    "tur": "LEO",
+    "kurum": "Türkiye · Plan-S",
+    "tarih": "16.08.2024",
+    "gorev": "Uzak bölgelerdeki sensörlerden gelen küçük veri paketlerini uyduyla iletmek.",
+    "digerAdlar": [],
+    "kaynak": "https://plan.space/global-satellite-iot-operator-plan-s-is-gearing-up-the-commercial-services-with-connecta-iot-network/"
+  },
+  {
+    "no": 43072,
+    "ad": "Iridium 116",
+    "grup": "Haberleşme",
+    "tur": "LEO",
+    "kurum": "Iridium",
+    "tarih": "23.12.2017",
+    "gorev": "Küresel uydu ağı üzerinden hareketli kullanıcılara ses ve veri bağlantısı sağlamak.",
+    "digerAdlar": [],
+    "kaynak": "https://investor.iridium.com/12-22-2017-iridium-next-launch-campaign-reaches-its-halfway-point-with-a-fourth-successful-launch"
+  },
+  {
+    "no": 43700,
+    "ad": "Es’hail-2",
+    "grup": "Haberleşme",
+    "tur": "GEO",
+    "kurum": "Katar · Es’hailSat",
+    "tarih": "15.11.2018",
+    "gorev": "Yayıncılık, veri iletimi ve amatör telsiz haberleşmesini desteklemek.",
+    "digerAdlar": [
+      "QO-100"
+    ],
+    "kaynak": "https://www.eshailsat.qa/satellites/"
+  },
+  {
+    "no": 44874,
+    "ad": "CHEOPS",
+    "grup": "Bilim",
+    "tur": "LEO",
+    "kurum": "ESA ve İsviçre",
+    "tarih": "18.12.2019",
+    "gorev": "Yıldızların önünden geçen ötegezegenlerin boyutlarını ölçmek.",
+    "digerAdlar": [],
+    "kaynak": "https://www.esa.int/missions/about-us/directorates/science/cheops/cheops"
+  },
+  {
+    "no": 57800,
+    "ad": "XRISM",
+    "grup": "Bilim",
+    "tur": "LEO",
+    "kurum": "JAXA ve NASA",
+    "tarih": "06.09.2023",
+    "gorev": "Uzaydaki çok sıcak gazların hareketini ve bileşimini X ışınlarıyla incelemek.",
+    "digerAdlar": [],
+    "kaynak": "https://science.nasa.gov/mission/xrism/"
+  },
+  {
+    "no": 29479,
+    "ad": "Hinode",
+    "grup": "Bilim",
+    "tur": "LEO",
+    "kurum": "JAXA liderliğinde",
+    "tarih": "22.09.2006",
+    "gorev": "Güneş'in manyetik alanı ile atmosferindeki olayların ilişkisini araştırmak.",
+    "digerAdlar": [
+      "Solar-B"
+    ],
+    "kaynak": "https://science.nasa.gov/mission/hinode/"
+  },
+  {
+    "no": 39452,
+    "ad": "Swarm A",
+    "grup": "Bilim",
+    "tur": "LEO",
+    "kurum": "ESA",
+    "tarih": "22.11.2013",
+    "gorev": "Dünya'nın manyetik alanını ve zaman içindeki değişimini ölçmek.",
+    "digerAdlar": [],
+    "kaynak": "https://esoc.esa.int/content/swarm"
+  },
+  {
+    "no": 53105,
+    "ad": "LARES-2",
+    "grup": "Bilim",
+    "tur": "MEO",
+    "kurum": "İtalya · ASI",
+    "tarih": "13.07.2022",
+    "gorev": "Yerden gönderilen lazer ışığını geri yansıtarak kütleçekimi araştırmalarına katkı sağlamak.",
+    "digerAdlar": [],
+    "kaynak": "https://www.asi.it/en/earth-science/lares-2/"
+  },
+  {
+    "no": 35935,
+    "ad": "İTÜpSAT1",
+    "grup": "Eğitim ve teknoloji",
+    "tur": "LEO",
+    "kurum": "Türkiye · İTÜ",
+    "tarih": "23.09.2009",
+    "gorev": "Öğrencilerin geliştirdiği küp uydu alt sistemlerini uzayda denemek.",
+    "digerAdlar": [],
+    "kaynak": "https://tubitak.gov.tr/sites/default/files/content_files/iletisim/tanitim_materyalleri/ardeb/basari_oykuleri/assets/basic-html/page100.html"
+  },
+  {
+    "no": 39444,
+    "ad": "FUNcube-1",
+    "grup": "Eğitim ve teknoloji",
+    "tur": "LEO",
+    "kurum": "AMSAT-UK ve AMSAT-NL",
+    "tarih": "21.11.2013",
+    "gorev": "Öğrencilerin gerçek uydu verileriyle sınıfta deney yapabilmesini sağlamak.",
+    "digerAdlar": [
+      "AO-73"
+    ],
+    "kaynak": "https://funcube.org.uk/2016/11/21/ao73funcube-1-third-birthday/"
+  },
+  {
+    "no": 26958,
+    "ad": "Proba-1",
+    "grup": "Eğitim ve teknoloji",
+    "tur": "LEO",
+    "kurum": "ESA",
+    "tarih": "22.10.2001",
+    "gorev": "Uydu üzerindeki otonom sistemleri sınamak ve Dünya'yı görüntülemek.",
+    "digerAdlar": [],
+    "kaynak": "https://www.esa.int/articles/about-us/directorates/operations/proba-1-operations"
   }
 ]

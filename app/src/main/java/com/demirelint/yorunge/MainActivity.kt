@@ -9,6 +9,7 @@ import androidx.activity.viewModels
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.demirelint.yorunge.data.UyduDeposu
+import com.demirelint.yorunge.data.FavoriDeposu
 import com.demirelint.yorunge.ui.YorungeTemasi
 import com.demirelint.yorunge.ui.YorungeUygulamasi
 import com.demirelint.yorunge.ui.YorungeViewModel
@@ -16,7 +17,9 @@ import com.demirelint.yorunge.ui.YorungeViewModel
 class MainActivity : ComponentActivity() {
     private val model by viewModels<YorungeViewModel> {
         viewModelFactory {
-            initializer { YorungeViewModel(UyduDeposu(applicationContext)) }
+            initializer {
+                YorungeViewModel(UyduDeposu(applicationContext), FavoriDeposu(applicationContext))
+            }
         }
     }
 
