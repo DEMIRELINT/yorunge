@@ -14,7 +14,7 @@ import com.demirelint.yorunge.R
 import com.demirelint.yorunge.globe.Kure
 
 @Composable
-fun KesifEkrani(durum: EkranDurumu, uyduSec: (Int) -> Unit, bilgiAc: () -> Unit) {
+fun KesifEkrani(durum: EkranDurumu, model: YorungeViewModel, bilgiAc: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 6.dp).heightIn(min = 64.dp),
             verticalAlignment = Alignment.CenterVertically) {
@@ -34,7 +34,7 @@ fun KesifEkrani(durum: EkranDurumu, uyduSec: (Int) -> Unit, bilgiAc: () -> Unit)
                 DropdownMenu(expanded = ara, onDismissRequest = { ara = false }) {
                     durum.uydular.forEach { uydu ->
                         DropdownMenuItem(text = { Text(uydu.ad) }, onClick = {
-                            uyduSec(uydu.no)
+                            model.uyduSec(uydu.no)
                             ara = false
                         })
                     }
@@ -47,13 +47,13 @@ fun KesifEkrani(durum: EkranDurumu, uyduSec: (Int) -> Unit, bilgiAc: () -> Unit)
         BoxWithConstraints(Modifier.fillMaxSize()) {
             if (maxWidth >= 620.dp && maxWidth > maxHeight) {
                 Row {
-                    Kure(durum, uyduSec, Modifier.weight(1f).fillMaxHeight())
-                    UyduPaneli(durum, Modifier.width(326.dp).align(Alignment.CenterVertically))
+                    Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxHeight())
+                    UyduPaneli(durum, model, Modifier.width(326.dp).align(Alignment.CenterVertically))
                 }
             } else {
                 Column {
-                    Kure(durum, uyduSec, Modifier.weight(1f).fillMaxWidth())
-                    UyduPaneli(durum, Modifier.fillMaxWidth().heightIn(max = this@BoxWithConstraints.maxHeight * 0.65f))
+                    Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxWidth())
+                    UyduPaneli(durum, model, Modifier.fillMaxWidth().heightIn(max = this@BoxWithConstraints.maxHeight * 0.65f))
                 }
             }
         }

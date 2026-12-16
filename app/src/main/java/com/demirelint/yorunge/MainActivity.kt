@@ -20,6 +20,16 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        model.ekranaDon()
+    }
+
+    override fun onStop() {
+        model.ekrandanAyril(isChangingConfigurations)
+        super.onStop()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Koyu zemin üzerinde sistem simgeleri açık renkte kalmalı.

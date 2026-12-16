@@ -21,8 +21,8 @@ fun YorungeUygulamasi(model: YorungeViewModel) {
         Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.Center) {
             when {
                 durum.okumaHatasi -> Text(stringResource(R.string.katalog_hatasi))
-                durum.secili == null -> CircularProgressIndicator()
-                else -> KesifEkrani(durum, model::uyduSec) { bilgiAcik = true }
+                !durum.hazir -> CircularProgressIndicator()
+                else -> KesifEkrani(durum, model) { bilgiAcik = true }
             }
             if (bilgiAcik) YorungeTurleri { bilgiAcik = false }
         }

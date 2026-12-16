@@ -7,6 +7,14 @@ bir Android uygulamasıdır. Dünya'yı tek parmakla döndürün, iki parmakla
 yakınlaştırın. Uydu seçtiğinizde yörünge, irtifa ve hız aynı ana göre gösterilir.
 Hedef simgesi seçili uyduyu tekrar kadraja getirir. Konumlar tahminidir.
 
+## Zaman kontrolü
+
+- Duraklatıp başka bir uydu seçerek iki konumu aynı an için karşılaştırın.
+- 10×, 60× ve 600× simülasyon saatinin hızıdır. 1× seçili andan ilerler.
+  **Şimdiye dön** cihazın saatine ve normal hıza döner.
+- Saatler UTC olarak gösterilir. Arka plana alınan simülasyon duraklar.
+  Yörünge hızı kilometre/saniye cinsindendir.
+
 ## Teknolojiler
 
 - Kotlin 2.2.20, Jetpack Compose ve Material 3

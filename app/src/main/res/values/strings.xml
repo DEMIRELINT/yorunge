@@ -13,4 +13,10 @@
     <string name="irtifa">İrtifa</string>
     <string name="hiz">Yörünge hızı</string>
     <string name="katalog_hatasi">Uydu verileri açılamadı.</string>
+    <string name="duraklat">Duraklat</string>
+    <string name="surdur">Sürdür</string>
+    <string name="simulasyon">Simülasyon</string>
+    <string name="durdu">Duraklatıldı</string>
+    <string name="simdiye_don">Şimdiye dön</string>
+    <string name="hiz_sec">Zaman hızını seç</string>
 </resources>
