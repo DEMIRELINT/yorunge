@@ -10,16 +10,34 @@ class AcilisTesti {
 
     @Test
     fun uyduSecimiSayilariDegistirir() {
-        ekran.waitUntil(5000) { ekran.onAllNodesWithText("GOES-18").fetchSemanticsNodes().isNotEmpty() }
+        ekran.waitUntil(5000) { ekran.onAllNodesWithText("ISS").fetchSemanticsNodes().isNotEmpty() }
+        ekran.onNodeWithText("Uydu ara").performClick()
         ekran.onNodeWithText("GOES-18").performClick()
-        ekran.onNodeWithText("35", substring = true).assertIsDisplayed()
+        ekran.waitUntil(5000) {
+            ekran.onAllNodes(hasText("35.", substring = true) and hasText(" km", substring = true))
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+        ekran.onNodeWithText("Uydu ara").performClick()
         ekran.onNodeWithText("ISS").performClick()
         ekran.onNodeWithText("km/s", substring = true).assertIsDisplayed()
     }
 
     @Test
+    fun ikiParmakVeOdaklamaSecimiKorur() {
+        ekran.waitUntil(5000) { ekran.onAllNodesWithText("ISS").fetchSemanticsNodes().isNotEmpty() }
+        ekran.onNodeWithContentDescription("Üç boyutlu Dünya", substring = true).performTouchInput {
+            pinch(start0 = percentOffset(0.4f, 0.5f), end0 = percentOffset(0.1f, 0.5f),
+                start1 = percentOffset(0.6f, 0.5f), end1 = percentOffset(0.9f, 0.5f))
+            swipeLeft()
+        }
+        ekran.onNodeWithContentDescription("Uyduya odaklan").performClick()
+        ekran.onNodeWithText("ISS").assertIsDisplayed()
+    }
+
+    @Test
     fun bilgiPenceresiYenidenOlusturmadaKorunur() {
-        ekran.onNodeWithText("Yörünge türleri").performClick()
+        ekran.waitUntil(5000) { ekran.onAllNodesWithText("ISS").fetchSemanticsNodes().isNotEmpty() }
+        ekran.onNodeWithContentDescription("Yörünge türleri").performClick()
         ekran.activityRule.scenario.recreate()
         ekran.onNodeWithText("LEO", substring = true).assertExists()
         ekran.onNodeWithText("Kapat").performClick()

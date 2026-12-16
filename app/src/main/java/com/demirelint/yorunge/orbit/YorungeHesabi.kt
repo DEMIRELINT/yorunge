@@ -6,11 +6,15 @@ import kotlin.math.*
 import sgp4.SGP4
 import sgp4.TLE
 
+// Dünya merkezli nokta. Boylam 0° iken +z, doğu +x, kuzey +y yönüdür.
+data class Nokta(val x: Double, val y: Double, val z: Double)
+
 data class Konum(
     val enlem: Double,
     val boylam: Double,
     val irtifaKm: Double,
-    val hizKmSn: Double
+    val hizKmSn: Double,
+    val nokta: Nokta
 )
 
 class YorungeHesabi private constructor(val kayit: YorungeKaydi, private val tle: TLE) {
@@ -48,9 +52,28 @@ class YorungeHesabi private constructor(val kayit: YorungeKaydi, private val tle
             Math.toDegrees(enlem),
             Math.toDegrees(atan2(sin(boylam), cos(boylam))),
             irtifa,
-            sqrt(hiz.sumOf { it * it })
+            sqrt(hiz.sumOf { it * it }),
+            dunyaNoktasi(yer, donusAcisi(an))
         )
     }
+
+    // Tek bir andaki yörüngeyi çizmek için bütün noktaları aynı Dünya açısıyla döndür.
+    // Her örnekte Dünya'yı da döndürmek uydunun yerdeki izini verir.
+    fun yorunge(an: Instant): List<Nokta> {
+        val aci = donusAcisi(an)
+        val adimMs = turDakika * 60_000 / 120
+        return (-60..60).map { sira ->
+            val yer = vektorler(an.plusMillis((sira * adimMs).roundToLong()))?.first()
+                ?: return emptyList()
+            dunyaNoktasi(yer, aci)
+        }
+    }
+
+    private fun dunyaNoktasi(yer: DoubleArray, aci: Double) = Nokta(
+        (yer[1] * cos(aci) - yer[0] * sin(aci)) / EKVATOR_KM,
+        yer[2] / EKVATOR_KM,
+        (yer[0] * cos(aci) + yer[1] * sin(aci)) / EKVATOR_KM
+    )
 
     private fun yaricap(enlem: Double) = EKVATOR_KM / sqrt(1 - E2 * sin(enlem).pow(2))
     private fun donusAcisi(an: Instant) = SGP4.gstime(an.toEpochMilli() / 86400000.0 + 2440587.5)

@@ -2,6 +2,7 @@ package com.demirelint.yorunge
 
 import com.demirelint.yorunge.data.YorungeKaydi
 import com.demirelint.yorunge.orbit.YorungeHesabi
+import com.demirelint.yorunge.globe.Kamera
 import java.time.Instant
 import java.util.TimeZone
 import org.junit.Assert.*
@@ -52,6 +53,22 @@ class YorungeHesabiTest {
         assertNull(YorungeHesabi.olustur(iss.copy(ikinciSatir = goes.ikinciSatir)))
         assertNull(YorungeHesabi.olustur(iss.copy(ilkSatir = iss.ilkSatir.dropLast(1) + "9")))
         assertNull(YorungeHesabi.olustur(iss.copy(ilkSatir = "")))
+    }
+
+    @Test fun isaretCizgiUzerindeVeOdakta() {
+        for (kayit in listOf(iss, goes)) {
+            val hesap = requireNotNull(YorungeHesabi.olustur(kayit))
+            val konum = requireNotNull(hesap.konum(an))
+            val iz = hesap.yorunge(an)
+            assertEquals(121, iz.size)
+            assertEquals(konum.nokta, iz[60])
+            val kamera = Kamera.odak(konum, iz)
+            assertTrue(kamera.yansit(konum.nokta).gorunur)
+            assertTrue(iz.all {
+                val p = kamera.yansit(it)
+                kotlin.math.hypot(p.x, p.y) * kamera.olcek < 1f
+            })
+        }
     }
 
     @Test fun saatDilimiHesabiEtkilemez() {

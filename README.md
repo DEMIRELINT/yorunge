@@ -3,14 +3,16 @@
 **Üç Boyutlu Uydu Keşif ve Takip Uygulaması**
 
 Yörünge, uyduların Dünya çevresindeki hareketini incelemek için geliştirilen
-bir Android uygulamasıdır. ISS ve GOES-18 için seçili andaki irtifa ve
-yörünge hızı kayıtlı verilerden cihazda hesaplanır. Konumlar tahminidir.
+bir Android uygulamasıdır. Dünya'yı tek parmakla döndürün, iki parmakla
+yakınlaştırın. Uydu seçtiğinizde yörünge, irtifa ve hız aynı ana göre gösterilir.
+Hedef simgesi seçili uyduyu tekrar kadraja getirir. Konumlar tahminidir.
 
 ## Teknolojiler
 
 - Kotlin 2.2.20, Jetpack Compose ve Material 3
 - Android Gradle Plugin 8.11.1, Gradle 8.14
-- Android 8.0 (API 26) ve üzeri
+- Android 8.0 (API 26) ve üzeri, OpenGL ES 2.0
+- SGP4 ile cihazda hesaplama, JSON ile çevrimdışı başlangıç
 
 ## Kurulum ve çalıştırma
 
@@ -44,6 +46,12 @@ Windows'ta `./gradlew` yerine `gradlew.bat` kullanın.
 
 ## Kaynaklar ve lisanslar
 
+- Dünya yüzeyi [Blue Marble](https://svs.gsfc.nasa.gov/2915/) (2048 × 1024),
+  Reto Stöckli, NASA/GSFC. Bulutlar ve gece ışıkları
+  [Solar System Scope](https://www.solarsystemscope.com/textures/) 2K Earth
+  Clouds ve Night Map, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Dokular çizim sırasında renklendirilip birleştirilir. Aydınlatma ve bulutlar
+  temsili olup güncel hava durumu göstermez.
 - [SatNOGS DB](https://db.satnogs.org/about/) yörünge verileri
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ile dağıtılır.
   16 Aralık 2026 tarihli [TLE listesinden](https://db.satnogs.org/api/tle/?format=json)
