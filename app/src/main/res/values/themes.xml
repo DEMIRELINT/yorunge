@@ -1,0 +1,8 @@
+<resources>
+    <color name="uzay">#061323</color>
+    <color name="kehribar">#FFC469</color>
+    <style name="YorungeTema" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/uzay</item>
+        <item name="android:colorAccent">@color/kehribar</item>
+    </style>
+</resources>

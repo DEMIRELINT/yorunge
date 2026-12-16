@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Yörünge</string>
+    <string name="turler">Yörünge türleri</string>
+    <string name="kapat">Kapat</string>
+    <string name="leo_bilgi">LEO · Alçak Dünya yörüngesi\nISS gibi Dünya’ya yakın uydular bir turu yaklaşık bir buçuk saatte tamamlar.</string>
+    <string name="meo_bilgi">MEO · Orta Dünya yörüngesi\nGPS uyduları gibi konumlama araçları bu bölgede dolanır.</string>
+    <string name="geo_bilgi">GEO · Yere göre sabit yörünge\nUydu, ekvator üzerinde Dünya ile aynı yönde ve aynı açısal hızla döner.</string>
+</resources>
