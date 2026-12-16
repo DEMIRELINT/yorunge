@@ -17,7 +17,10 @@ import com.demirelint.yorunge.R
 import com.demirelint.yorunge.globe.Kure
 
 @Composable
-fun KesifEkrani(durum: EkranDurumu, model: YorungeViewModel, ara: () -> Unit, bilgiAc: () -> Unit) {
+fun KesifEkrani(
+    durum: EkranDurumu, model: YorungeViewModel,
+    ara: () -> Unit, bilgiAc: () -> Unit, yakinAc: () -> Unit
+) {
     var ayrinti by rememberSaveable(durum.seciliNo) { mutableStateOf(false) }
     BackHandler(ayrinti) { ayrinti = false }
     Column(Modifier.fillMaxSize()) {
@@ -29,13 +32,13 @@ fun KesifEkrani(durum: EkranDurumu, model: YorungeViewModel, ara: () -> Unit, bi
             if (genis) {
                 Row {
                     Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxHeight())
-                    UyduPaneli(durum, model, ayrinti, { ayrinti = it }, ara, bilgiAc,
+                    UyduPaneli(durum, model, ayrinti, { ayrinti = it }, ara, bilgiAc, yakinAc,
                         Modifier.width(panelGenisligi).align(Alignment.Bottom))
                 }
             } else {
                 Column {
                     Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxWidth())
-                    UyduPaneli(durum, model, ayrinti, { ayrinti = it }, ara, bilgiAc,
+                    UyduPaneli(durum, model, ayrinti, { ayrinti = it }, ara, bilgiAc, yakinAc,
                         Modifier.fillMaxWidth().heightIn(max = sinir))
                 }
             }

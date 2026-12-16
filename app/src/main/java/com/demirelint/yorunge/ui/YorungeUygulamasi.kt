@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.demirelint.yorunge.R
 
-private enum class Ekran { KESIF, KATALOG, AYARLAR }
+private enum class Ekran { KESIF, KATALOG, AYARLAR, YAKIN }
 
 @Composable
 fun YorungeUygulamasi(model: YorungeViewModel) {
@@ -38,6 +38,7 @@ fun YorungeUygulamasi(model: YorungeViewModel) {
             when {
                 durum.okumaHatasi -> Text(stringResource(R.string.katalog_hatasi))
                 !durum.hazir -> CircularProgressIndicator()
+                ekran == Ekran.YAKIN -> YakinGorunum(geri)
                 ekran == Ekran.AYARLAR -> AyarlarEkrani(durum, model::verileriYenile, geri)
                 ekran == Ekran.KATALOG -> kayit.SaveableStateProvider("katalog") {
                     KatalogEkrani(durum.uydular, durum.seciliNo, durum.favoriler,
@@ -48,7 +49,7 @@ fun YorungeUygulamasi(model: YorungeViewModel) {
                 }
                 else -> kayit.SaveableStateProvider("kesif") {
                     KesifEkrani(durum, model, ara = { ekran = Ekran.KATALOG },
-                        bilgiAc = { ekran = Ekran.AYARLAR })
+                        bilgiAc = { ekran = Ekran.AYARLAR }, yakinAc = { ekran = Ekran.YAKIN })
                 }
             }
             SnackbarHost(mesajlar, Modifier.align(Alignment.BottomCenter))

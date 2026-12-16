@@ -54,6 +54,9 @@ fun AyarlarEkrani(durum: EkranDurumu, yenile: () -> Unit, geri: () -> Unit) {
             Baglanti("NASA · Blue Marble", "https://svs.gsfc.nasa.gov/2915/")
             Baglanti("Solar System Scope", "https://www.solarsystemscope.com/textures/")
             Baglanti("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")
+            Text(stringResource(R.string.model_not))
+            Baglanti(stringResource(R.string.model_kaynak),
+                "https://science.nasa.gov/resource/international-space-station-3d-model/")
             Text(stringResource(R.string.sgp4_not))
             Baglanti("SGP4 · Unlicense", "https://github.com/aholinch/sgp4")
         }

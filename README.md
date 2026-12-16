@@ -17,6 +17,10 @@ uyduların numaraları cihazda saklanır.
 Paneli yukarı çekin veya ok düğmesine dokunun. Ayrıntıda görevi, koordinatları,
 yaklaşık tur süresini ve hesabın dayandığı referans zamanını inceleyin.
 
+ISS ayrıntısında **Yakın görünüm** ile üç boyutlu istasyonu açın.
+Modeli sürükleyerek döndürün, iki parmakla veya + ve − düğmeleriyle
+yakınlaştırıp uzaklaştırın. Merkez düğmesi başlangıç açısına döner.
+
 ## Zaman kontrolü
 
 - Duraklatıp başka bir uydu seçerek iki konumu aynı an için karşılaştırın.
@@ -40,7 +44,8 @@ amaçlıdır. Veri yaşı ve manevralar konum tahminini etkileyebilir.
 
 ## Teknolojiler
 
-- Kotlin 2.2.20, Jetpack Compose ve Material 3
+- Uygulama kodu Kotlin 2.2.20, arayüz Jetpack Compose ve Material 3
+- SGP4 hesaplama kütüphanesi Java, OpenGL ES gölgelendiricileri GLSL
 - Android Gradle Plugin 8.11.1, Gradle 8.14
 - Android 8.0 (API 26) ve üzeri, OpenGL ES 2.0
 - SGP4 ile cihazda hesaplama, JSON ile çevrimdışı başlangıç
@@ -105,6 +110,12 @@ sonra 51850 (GOES-18) ile arama yapıp birer uydu seçin. İrtifa ve kamera
   Clouds ve Night Map, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
   Dokular çizim sırasında renklendirilip birleştirilir. Aydınlatma ve bulutlar
   temsili olup güncel hava durumu göstermez.
+- [Uluslararası Uzay İstasyonu modeli](https://science.nasa.gov/resource/international-space-station-3d-model/),
+  NASA Visualization Technology Applications and Development (VTAD).
+  9 Eylül 2023 tarihli GLB dosyası eğitim amaçlı mobil kullanım için
+  dönüştürüldü. Parça konumları birleştirildi, köşeler 16 bit biçiminde,
+  renk dokuları WebP olarak saklandı. Model istasyonun güncel yönelimini
+  göstermez. [NASA kullanım koşulları](https://www.nasa.gov/nasa-brand-center/images-and-media/)
 - [SatNOGS DB](https://db.satnogs.org/about/) yörünge verileri
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ile dağıtılır.
   16 Aralık 2026 tarihli [TLE listesinden](https://db.satnogs.org/api/tle/?format=json)

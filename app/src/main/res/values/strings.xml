@@ -88,4 +88,14 @@
     <string name="bati">Batıya döndür</string>
     <string name="dogu">Doğuya döndür</string>
     <string name="kamera_durum">Yakınlık %1$d%%, merkez %2$.0f°, %3$.0f°</string>
+    <string name="yakin_gorunum">Yakın görünüm</string>
+    <string name="model_baslik">ISS · Yakın görünüm</string>
+    <string name="model_aciklama">Uluslararası Uzay İstasyonu’nun üç boyutlu modeli</string>
+    <string name="model_ipucu">Döndürmek için sürükle, yakınlaştırmak için iki parmağını aç.</string>
+    <string name="model_odak">İlk görünüme dön</string>
+    <string name="model_kaynak">ISS modeli · NASA VTAD</string>
+    <string name="model_not">NASA VTAD istasyon modeli mobil kullanım için sıkıştırıldı. Modelin yönü ve donanımı güncel istasyon durumunu göstermez.</string>
+    <string name="saga">Sağa döndür</string>
+    <string name="sola">Sola döndür</string>
+    <string name="model_olcegi">Yakınlık %1$d%%</string>
 </resources>

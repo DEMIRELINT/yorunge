@@ -31,6 +31,7 @@ fun UyduPaneli(
     genislet: (Boolean) -> Unit,
     ara: () -> Unit,
     kaynaklar: () -> Unit,
+    yakinAc: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uydu = durum.secili ?: return
@@ -87,6 +88,14 @@ fun UyduPaneli(
             Ayirici()
             ZamanKontrolu(durum, model::duraklatVeyaSurdur, model::hizSec, model::simdiyeDon)
             if (acik) {
+                if (uydu.no == 25544) {
+                    OutlinedButton(onClick = yakinAc, modifier = Modifier.fillMaxWidth()
+                        .padding(top = 10.dp).heightIn(min = 48.dp)) {
+                        Icon(painterResource(R.drawable.kup), null)
+                        Spacer(Modifier.width(10.dp))
+                        Text(stringResource(R.string.yakin_gorunum))
+                    }
+                }
                 Ayrintilar(durum, uydu)
                 OutlinedButton(onClick = kaynaklar, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.kaynaklar))

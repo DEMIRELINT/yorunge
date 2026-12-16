@@ -73,6 +73,7 @@ class KatalogEkraniTesti {
         }
         ekran.onNodeWithContentDescription("Ayrıntıları aç").performClick()
         ekran.onNodeWithText("Enlem").assertIsDisplayed()
+        ekran.onNodeWithText("Yakın görünüm").assertDoesNotExist()
         ekran.onNodeWithText("51850").performScrollTo().assertIsDisplayed()
         pressBack()
         ekran.onNodeWithText("Enlem").assertDoesNotExist()

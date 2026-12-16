@@ -1,6 +1,5 @@
 package com.demirelint.yorunge.globe
 
-import android.opengl.GLSurfaceView
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -24,8 +23,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.demirelint.yorunge.R
 import com.demirelint.yorunge.ui.EkranDurumu
 import kotlin.math.*
@@ -149,19 +146,7 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
 private fun DunyaYuzeyi(kamera: Kamera, ilkKare: () -> Unit) {
     val baglam = LocalContext.current
     val cizici = remember { DunyaCizici(baglam.assets, ilkKare) }
-    val yuzey = remember {
-        GLSurfaceView(baglam).apply {
-            setEGLContextClientVersion(2)
-            preserveEGLContextOnPause = true
-            setRenderer(cizici)
-            renderMode = GLSurfaceView.RENDERMODE_WHEN_DIRTY
-        }
-    }
-    LifecycleResumeEffect(yuzey) {
-        yuzey.onResume()
-        onPauseOrDispose { yuzey.onPause() }
-    }
-    AndroidView(factory = { yuzey }, modifier = Modifier.fillMaxSize()) {
+    CizimYuzeyi(cizici) {
         // Uydular hareket ettiğinde sabit kalan Dünya'yı yeniden çizmek gerekmez.
         if (cizici.kamera != kamera) {
             cizici.kamera = kamera
