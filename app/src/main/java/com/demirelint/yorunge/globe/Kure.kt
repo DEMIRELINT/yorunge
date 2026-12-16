@@ -15,6 +15,7 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
@@ -68,7 +69,8 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
     val dogu = stringResource(R.string.dogu)
     val kameraDurumu = stringResource(R.string.kamera_durum, (kamera.olcek * 100).roundToInt(),
         Math.toDegrees(kamera.enlem.toDouble()), Math.toDegrees(kamera.boylam.toDouble()))
-    Box(modifier.semantics {
+    // Küre büyüdüğünde yörünge ve işaretler başlık veya panelin üzerine taşmasın.
+    Box(modifier.clipToBounds().semantics {
         contentDescription = aciklama
         stateDescription = kameraDurumu
         customActions = listOf(
@@ -95,7 +97,7 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
                     val adaylar = guncel.konumlar.filterValues { konum ->
                         val p = kamera.yansit(konum.nokta)
                         val yer = merkez + Offset(p.x, -p.y) * yaricap
-                        p.gorunur && (yer - dokunus).getDistance() <= esik
+                        p.kadrajda(yaricap, size.width, size.height) && (yer - dokunus).getDistance() <= esik
                     }.keys.toList()
                     if (adaylar.size == 1) sec(adaylar.first()) else yakinlar = adaylar
                 }

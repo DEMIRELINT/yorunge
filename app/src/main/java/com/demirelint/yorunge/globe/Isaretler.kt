@@ -48,15 +48,14 @@ fun Isaretler(durum: EkranDurumu, kamera: Kamera) {
         for ((no, konum) in durum.konumlar) {
             if (no == durum.seciliNo) continue
             val p = kamera.yansit(konum.nokta)
-            if (p.gorunur) {
+            if (p.kadrajda(yaricap, size.width.toInt(), size.height.toInt())) {
                 drawCircle(zemin.copy(alpha = 0.82f), 3.7.dp.toPx(), p.ekranda())
                 drawCircle(Color(0xFFDBEFFF), 2.15.dp.toPx(), p.ekranda())
             }
         }
         val secili = durum.konum?.let { kamera.yansit(it.nokta) } ?: return@Canvas
-        if (!secili.gorunur) return@Canvas
+        if (!secili.kadrajda(yaricap, size.width.toInt(), size.height.toInt())) return@Canvas
         val yer = secili.ekranda()
-        if (yer.x !in 0f..size.width || yer.y !in 0f..size.height) return@Canvas
 
         val bosluk = 8.dp.toPx()
         val kutu = Size(ad.size.width + 2 * bosluk, ad.size.height + bosluk)

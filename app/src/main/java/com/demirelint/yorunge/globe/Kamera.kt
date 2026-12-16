@@ -8,6 +8,10 @@ import kotlin.math.*
 data class Gorunum(val x: Float, val y: Float, val z: Float) {
     // Arkadaki bir uydu ancak Dünya'nın silueti dışına çıktığında görünür.
     val gorunur get() = z >= 0f || x * x + y * y >= 1f
+
+    // Görüş alanı dışındaki bir merkez, kenara yakın dokunmalarda aday olamaz.
+    fun kadrajda(yaricap: Float, en: Int, boy: Int): Boolean =
+        gorunur && abs(x * yaricap) <= en / 2f && abs(y * yaricap) <= boy / 2f
 }
 
 data class Kamera(val enlem: Float, val boylam: Float, val olcek: Float) {
