@@ -17,6 +17,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -56,14 +57,19 @@ fun KatalogEkrani(
         basaDon()
     }
 
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 14.dp)) {
-            Row(Modifier.fillMaxWidth().heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = geri) { Icon(painterResource(R.drawable.geri), stringResource(R.string.geri)) }
-                Text(stringResource(R.string.uydular), Modifier.weight(1f),
-                    style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                Text(stringResource(R.string.sonuc_sayisi, sonuc.size),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 8.dp))
+    val klavye = WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+    BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 14.dp)) {
+        val yanYana = maxWidth >= 530.dp && maxHeight < 480.dp
+        val sadeceArama = klavye && maxHeight < 440.dp
+        val kontroller: @Composable () -> Unit = {
+            if (!sadeceArama) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 60.dp), verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = geri) { Icon(painterResource(R.drawable.geri), stringResource(R.string.geri)) }
+                    Text(stringResource(R.string.uydular), Modifier.weight(1f),
+                        style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    Text(pluralStringResource(R.plurals.sonuc_sayisi, sonuc.size, sonuc.size),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 8.dp))
+                }
             }
             TextField(value = sorgu, onValueChange = { sorgu = it; basaDon() },
                 modifier = Modifier.fillMaxWidth(), singleLine = true,
@@ -85,29 +91,34 @@ fun KatalogEkrani(
                     unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent
                 )
             )
-            PrimaryTabRow(selectedTabIndex = if (yildizli) 1 else 0,
-                containerColor = MaterialTheme.colorScheme.background) {
-                listOf(R.string.tumu, R.string.favoriler).forEachIndexed { i, baslik ->
-                    Tab(selected = yildizli == (i == 1), onClick = {
-                        yildizli = i == 1
-                        odak.clearFocus()
-                        basaDon()
-                    }, text = { Text(stringResource(baslik), style = MaterialTheme.typography.titleMedium) },
-                        selectedContentColor = MaterialTheme.colorScheme.primary,
-                        unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (!sadeceArama) {
+                PrimaryTabRow(selectedTabIndex = if (yildizli) 1 else 0,
+                    containerColor = MaterialTheme.colorScheme.background) {
+                    listOf(R.string.tumu, R.string.favoriler).forEachIndexed { i, baslik ->
+                        Tab(selected = yildizli == (i == 1), onClick = {
+                            yildizli = i == 1
+                            odak.clearFocus()
+                            basaDon()
+                        }, text = { Text(stringResource(baslik), style = MaterialTheme.typography.titleMedium) },
+                            selectedContentColor = MaterialTheme.colorScheme.primary,
+                            unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
-            }
-            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 5.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Filtre(stringResource(R.string.filtre_gorev), grup, gruplar) { grup = it; basaDon() }
-                Filtre(stringResource(R.string.filtre_tur), tur, listOf("LEO", "MEO", "GEO")) { tur = it; basaDon() }
-                if (grup != null || tur != null || sorgu.isNotEmpty()) {
-                    IconButton(onClick = { temizle() }) {
-                        Icon(painterResource(R.drawable.temizle), stringResource(R.string.temizle))
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(vertical = 5.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Filtre(stringResource(R.string.filtre_gorev), grup, gruplar) { grup = it; basaDon() }
+                    Filtre(stringResource(R.string.filtre_tur), tur, listOf("LEO", "MEO", "GEO")) { tur = it; basaDon() }
+                    if (grup != null || tur != null || sorgu.isNotEmpty()) {
+                        IconButton(onClick = { temizle() }) {
+                            Icon(painterResource(R.drawable.temizle), stringResource(R.string.temizle))
+                        }
                     }
                 }
             }
-            LazyColumn(Modifier.fillMaxWidth().weight(1f), state = liste) {
+        }
+
+        val sonuclar: @Composable () -> Unit = {
+            LazyColumn(Modifier.fillMaxSize(), state = liste) {
                 if (sonuc.isEmpty()) {
                     item {
                         val bosFavori = yildizli && favoriler.isEmpty()
@@ -127,6 +138,19 @@ fun KatalogEkrani(
                         sec(uydu.no)
                     }
                 }
+            }
+        }
+
+        // Kısa yatay pencerelerde filtreler, sonuç listesinin yüksekliğini azaltmaz.
+        if (yanYana) {
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Column(Modifier.weight(0.47f).verticalScroll(rememberScrollState())) { kontroller() }
+                Box(Modifier.weight(0.53f)) { sonuclar() }
+            }
+        } else {
+            Column {
+                kontroller()
+                Box(Modifier.weight(1f)) { sonuclar() }
             }
         }
     }

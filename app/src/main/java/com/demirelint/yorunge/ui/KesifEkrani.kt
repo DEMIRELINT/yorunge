@@ -23,8 +23,8 @@ fun KesifEkrani(durum: EkranDurumu, model: YorungeViewModel, ara: () -> Unit, bi
     Column(Modifier.fillMaxSize()) {
         KesifBasligi(ara, bilgiAc)
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val genis = maxWidth >= 620.dp && maxWidth > maxHeight
-            val panelGenisligi = (maxWidth * 0.42f).coerceIn(310.dp, 430.dp)
+            val genis = maxWidth >= 520.dp && maxWidth > maxHeight
+            val panelGenisligi = (maxWidth * 0.42f).coerceIn(280.dp, 430.dp)
             val sinir = if (ayrinti) maxHeight * 0.77f else maxHeight * 0.65f
             if (genis) {
                 Row {

@@ -13,7 +13,11 @@ import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.sin
 
-class DunyaCizici(private val dosyalar: AssetManager) : GLSurfaceView.Renderer {
+class DunyaCizici(
+    private val dosyalar: AssetManager,
+    private val ilkKare: () -> Unit
+) : GLSurfaceView.Renderer {
+    private var cizildi = false
     // Arayüz dokunmayı işlerken çizici son tamamlanmış kamera değerini okur.
     @Volatile var kamera = Kamera(0f, 0f, 0.88f)
     private var genislik = 1
@@ -62,6 +66,10 @@ class DunyaCizici(private val dosyalar: AssetManager) : GLSurfaceView.Renderer {
         glUniform2f(adres("enlem"), sin(bakis.enlem), cos(bakis.enlem))
         // Ekranı kaplayan iki üçgenin her pikselinde küre kesişimi hesaplanır.
         glDrawArrays(GL_TRIANGLE_STRIP, 0, 4)
+        if (!cizildi) {
+            cizildi = true
+            ilkKare()
+        }
     }
 
     private fun adres(ad: String) = glGetUniformLocation(program, ad)

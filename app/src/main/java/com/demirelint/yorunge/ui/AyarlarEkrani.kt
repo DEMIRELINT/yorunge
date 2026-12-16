@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -80,8 +81,8 @@ private fun VeriBolumu(durum: EkranDurumu, yenile: () -> Unit) {
                 Yenileme.AYNI -> stringResource(R.string.ayni)
                 Yenileme.GUNCELLENDI -> {
                     val onceki = durum.uydular.size - durum.guncellenen
-                    val basari = stringResource(R.string.yenilendi, durum.guncellenen)
-                    if (onceki == 0) basari else basari + " " + stringResource(R.string.korundu, onceki)
+                    val basari = pluralStringResource(R.plurals.yenilendi, durum.guncellenen, durum.guncellenen)
+                    if (onceki == 0) basari else basari + " " + pluralStringResource(R.plurals.korundu, onceki, onceki)
                 }
                 else -> null
             }

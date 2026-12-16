@@ -4,6 +4,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -24,11 +26,13 @@ fun Isaretler(durum: EkranDurumu, kamera: Kamera) {
     val yazi = MaterialTheme.typography.titleSmall.copy(color = Color.White, fontWeight = FontWeight.Bold)
     val vurgu = MaterialTheme.colorScheme.primary
     val zemin = MaterialTheme.colorScheme.background
-    Canvas(Modifier.fillMaxSize()) {
+    val ad = olcer.measure(durum.secili?.ad.orEmpty(), yazi)
+    val yol = remember { Path() }
+    Canvas(Modifier.fillMaxSize().graphicsLayer()) {
         val yaricap = size.minDimension * kamera.olcek / 2
         fun Gorunum.ekranda() = center + Offset(x, -y) * yaricap
 
-        val yol = Path()
+        yol.reset()
         var devam = false
         for (nokta in durum.iz) {
             val p = kamera.yansit(nokta)
@@ -54,14 +58,16 @@ fun Isaretler(durum: EkranDurumu, kamera: Kamera) {
         val yer = secili.ekranda()
         if (yer.x !in 0f..size.width || yer.y !in 0f..size.height) return@Canvas
 
-        val ad = olcer.measure(durum.secili?.ad.orEmpty(), yazi)
         val bosluk = 8.dp.toPx()
         val kutu = Size(ad.size.width + 2 * bosluk, ad.size.height + bosluk)
         val sol = if (yer.x + kutu.width + 3 * bosluk < size.width) yer.x + 2 * bosluk
             else yer.x - kutu.width - 2 * bosluk
         val ust = if (yer.y > kutu.height + 4 * bosluk) yer.y - kutu.height - 3 * bosluk
             else yer.y + 3 * bosluk
-        val kose = Offset(sol.coerceAtLeast(0f), ust)
+        val kose = Offset(
+            sol.coerceIn(0f, (size.width - kutu.width).coerceAtLeast(0f)),
+            ust.coerceIn(0f, (size.height - kutu.height).coerceAtLeast(0f))
+        )
         drawLine(Color.White, yer, kose + Offset(kutu.width / 2, kutu.height / 2), 1.dp.toPx())
         drawRoundRect(zemin.copy(alpha = 0.93f), kose, kutu, CornerRadius(bosluk))
         drawText(ad, topLeft = kose + Offset(bosluk, bosluk / 2))

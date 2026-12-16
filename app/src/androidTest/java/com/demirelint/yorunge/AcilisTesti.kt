@@ -2,6 +2,8 @@ package com.demirelint.yorunge
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.semantics.SemanticsProperties
+import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 
@@ -27,12 +29,21 @@ class AcilisTesti {
     @Test
     fun ikiParmakVeOdaklamaSecimiKorur() {
         ekran.waitUntil(5000) { ekran.onAllNodesWithText("ISS").fetchSemanticsNodes().isNotEmpty() }
-        ekran.onNodeWithContentDescription("Üç boyutlu Dünya", substring = true).performTouchInput {
+        val kure = ekran.onNodeWithContentDescription("Üç boyutlu Dünya", substring = true)
+        fun kamera() = kure.fetchSemanticsNode().config[SemanticsProperties.StateDescription]
+        val baslangic = kamera()
+        kure.performTouchInput {
             pinch(start0 = percentOffset(0.4f, 0.5f), end0 = percentOffset(0.1f, 0.5f),
                 start1 = percentOffset(0.6f, 0.5f), end1 = percentOffset(0.9f, 0.5f))
-            swipeLeft()
         }
+        assertNotEquals(baslangic.substringBefore(","), kamera().substringBefore(","))
+        kure.performTouchInput { swipeLeft() }
+        val son = kamera()
+        ekran.onNodeWithText("Uydu ara").performClick()
+        ekran.onNodeWithContentDescription("Geri").performClick()
+        assertEquals(son, kamera())
         ekran.onNodeWithContentDescription("Uyduya odaklan").performClick()
+        ekran.waitUntil(5000) { kamera().substringBefore(",") == baslangic.substringBefore(",") }
         ekran.onNodeWithText("ISS").assertIsDisplayed()
     }
 

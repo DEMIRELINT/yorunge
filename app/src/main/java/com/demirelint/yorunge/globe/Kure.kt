@@ -3,6 +3,9 @@ package com.demirelint.yorunge.globe
 import android.opengl.GLSurfaceView
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.*
@@ -18,7 +21,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -62,7 +65,22 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
         odakIstendi = false
     }
 
-    Box(modifier.semantics { contentDescription = aciklama }
+    val yakin = stringResource(R.string.yakinlastir)
+    val uzak = stringResource(R.string.uzaklastir)
+    val bati = stringResource(R.string.bati)
+    val dogu = stringResource(R.string.dogu)
+    val kameraDurumu = stringResource(R.string.kamera_durum, (kamera.olcek * 100).roundToInt(),
+        Math.toDegrees(kamera.enlem.toDouble()), Math.toDegrees(kamera.boylam.toDouble()))
+    Box(modifier.semantics {
+        contentDescription = aciklama
+        stateDescription = kameraDurumu
+        customActions = listOf(
+            CustomAccessibilityAction(yakin) { kamera = kamera.hareket(0f, 0f, 1.4f); true },
+            CustomAccessibilityAction(uzak) { kamera = kamera.hareket(0f, 0f, 1f / 1.4f); true },
+            CustomAccessibilityAction(bati) { kamera = kamera.hareket(0.4f, 0f, 1f); true },
+            CustomAccessibilityAction(dogu) { kamera = kamera.hareket(-0.4f, 0f, 1f); true }
+        )
+    }
         .pointerInput(Unit) {
             detectTransformGestures { _, kayma, yakinlik, _ ->
                 odakIstendi = false
@@ -87,8 +105,14 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
             )
         }
     ) {
-        DunyaYuzeyi(kamera)
-        Isaretler(durum, kamera)
+        var hazir by remember { mutableStateOf(false) }
+        DunyaYuzeyi(kamera) { hazir = true }
+        if (hazir) {
+            Isaretler(durum, kamera)
+        } else {
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+                contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        }
         FilledIconButton(
             onClick = { odakIstendi = true },
             modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp).size(48.dp),
@@ -106,7 +130,7 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
             onDismissRequest = { yakinlar = emptyList() },
             title = { Text(stringResource(R.string.uydu_sec)) },
             text = {
-                Column {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
                     durum.uydular.filter { it.no in yakinlar }.forEach { uydu ->
                         TextButton(onClick = { uyduSec(uydu.no); yakinlar = emptyList() }) {
                             Text(uydu.ad)
@@ -122,9 +146,9 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
 }
 
 @Composable
-private fun DunyaYuzeyi(kamera: Kamera) {
+private fun DunyaYuzeyi(kamera: Kamera, ilkKare: () -> Unit) {
     val baglam = LocalContext.current
-    val cizici = remember { DunyaCizici(baglam.assets) }
+    val cizici = remember { DunyaCizici(baglam.assets, ilkKare) }
     val yuzey = remember {
         GLSurfaceView(baglam).apply {
             setEGLContextClientVersion(2)

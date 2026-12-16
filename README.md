@@ -67,6 +67,20 @@ Terminalde derleme için Android SDK yolunun `ANDROID_HOME` değişkeninde
 veya yerel `local.properties` dosyasında tanımlı olması gerekir.
 APK, `app/build/outputs/apk/debug/app-debug.apk` konumunda oluşur.
 
+## Kodun düzeni
+
+Tek Activity, bir ViewModel ve bir uygulama modülü var.
+[MainActivity](app/src/main/java/com/demirelint/yorunge/MainActivity.kt)
+başlangıçta veri depolarını bağlar. [YorungeViewModel](app/src/main/java/com/demirelint/yorunge/ui/YorungeViewModel.kt)
+seçili uyduyla zamanı birlikte günceller. Çizim ve bilgi paneli aynı sonucu okur.
+
+| Paket | Sorumluluk |
+| --- | --- |
+| [ui](app/src/main/java/com/demirelint/yorunge/ui) | Keşif, katalog, ayrıntı paneli ve ayarlar |
+| [data](app/src/main/java/com/demirelint/yorunge/data) | Kayıtları okuma, favoriler ve yenileme |
+| [orbit](app/src/main/java/com/demirelint/yorunge/orbit) | UTC saati, SGP4 çağrısı, koordinatlar ve yörünge örnekleri |
+| [globe](app/src/main/java/com/demirelint/yorunge/globe) | Kamera, Dünya dokuları, çizgi ve işaretler |
+
 ## Kontroller
 
 ```sh
@@ -76,6 +90,12 @@ APK, `app/build/outputs/apk/debug/app-debug.apk` konumunda oluşur.
 
 İkinci komut için çalışan bir emülatör veya bağlı test cihazı gerekir.
 Windows'ta `./gradlew` yerine `gradlew.bat` kullanın.
+Birim testleri örnek yörüngeleri, saat geçişlerini, aramayı ve gelen verilerin
+doğrulanmasını sınar. Android testleri ağ hizmetine bağlanmadan çalışır.
+
+Manuel deneme için uçak modunda ISS'yi duraklatın. Önce 28474 (GPS BIIR-13),
+sonra 51850 (GOES-18) ile arama yapıp birer uydu seçin. İrtifa ve kamera
+ölçeği değişirken UTC saati sabit kalmalıdır. **Şimdiye dön** ile devam edin.
 
 ## Kaynaklar ve lisanslar
 

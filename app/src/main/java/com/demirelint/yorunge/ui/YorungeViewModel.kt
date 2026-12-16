@@ -133,8 +133,15 @@ class YorungeViewModel(
         val kayitlar = veri.hesaplar
         val secili = kayitlar[no]
         hesapIsi = viewModelScope.launch {
+            val aralikMs = when (zaman.carpan) {
+                600 -> 33L
+                60 -> 66L
+                10 -> 150L
+                else -> 500L
+            }
             while (isActive) {
-                val an = zaman.an(SystemClock.elapsedRealtime(), Instant.now())
+                val baslangicMs = SystemClock.elapsedRealtime()
+                val an = zaman.an(baslangicMs, Instant.now())
                 val (konumlar, iz) = withContext(Dispatchers.Default) {
                     val konumlar = kayitlar.mapNotNull { (no, hesap) ->
                         hesap.konum(an)?.let { no to it }
@@ -147,12 +154,9 @@ class YorungeViewModel(
                     referansAni = secili?.referansAni, kaynak = secili?.kayit?.kaynak,
                     turDakika = secili?.turDakika)
                 if (zaman.duraklatildi) break
-                delay(when (zaman.carpan) {
-                    600 -> 40L
-                    60 -> 80L
-                    10 -> 160L
-                    else -> 500L
-                })
+                // Hesap için geçen süreyi ikinci kez bekleme.
+                val hesapMs = SystemClock.elapsedRealtime() - baslangicMs
+                delay((aralikMs - hesapMs).coerceAtLeast(1L))
             }
         }
     }

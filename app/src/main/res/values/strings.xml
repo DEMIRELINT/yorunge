@@ -27,7 +27,10 @@
     <string name="filtre_tur">Yörünge</string>
     <string name="arama_sil">Aramayı temizle</string>
     <string name="temizle">Aramayı ve filtreleri temizle</string>
-    <string name="sonuc_sayisi">%1$d uydu</string>
+    <plurals name="sonuc_sayisi">
+        <item quantity="one">%1$d uydu</item>
+        <item quantity="other">%1$d uydu</item>
+    </plurals>
     <string name="bos_sonuc">Bu seçimle eşleşen uydu yok.</string>
     <string name="bos_favori">Henüz favorin yok.\nBir uyduyu kaydetmek için yıldıza dokun.</string>
     <string name="tum_uydular">Tüm uyduları gör</string>
@@ -55,8 +58,14 @@
     <string name="yenile">Verileri yenile</string>
     <string name="yenileniyor">Yenileniyor…</string>
     <string name="yenileme_hatasi">Veri yenilenemedi. Kayıtlı veriler gösteriliyor.</string>
-    <string name="yenilendi">%1$d uydu güncellendi.</string>
-    <string name="korundu">%1$d uydu için önceki kayıt korundu.</string>
+    <plurals name="yenilendi">
+        <item quantity="one">%1$d uydu güncellendi.</item>
+        <item quantity="other">%1$d uydu güncellendi.</item>
+    </plurals>
+    <plurals name="korundu">
+        <item quantity="one">%1$d uydu için önceki kayıt korundu.</item>
+        <item quantity="other">%1$d uydu için önceki kayıt korundu.</item>
+    </plurals>
     <string name="ayni">Daha yeni kayıt bulunamadı.</string>
     <string name="tekrar">Tekrar dene</string>
     <string name="son_yenileme">Son başarılı kayıt</string>
@@ -74,4 +83,9 @@
     <string name="sgp4_not">Konum hesabında A. Holinch’in SGP4 Java uygulaması kullanılır. Tarih okuma işlemi cihazın saat dilimini koruyacak şekilde düzenlendi.</string>
     <string name="gorev_kaynagi">%1$s görev kaynağı</string>
     <string name="baglanti_hatasi">Bağlantı açılamadı.</string>
+    <string name="yakinlastir">Yakınlaştır</string>
+    <string name="uzaklastir">Uzaklaştır</string>
+    <string name="bati">Batıya döndür</string>
+    <string name="dogu">Doğuya döndür</string>
+    <string name="kamera_durum">Yakınlık %1$d%%, merkez %2$.0f°, %3$.0f°</string>
 </resources>

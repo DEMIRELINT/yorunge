@@ -144,9 +144,9 @@ fun DegerCifti(sol: String, solDeger: String, sag: String, sagDeger: String) {
         Deger(sag, sagDeger, Modifier.fillMaxWidth())
         return
     }
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Deger(sol, solDeger, Modifier.weight(1f))
-        VerticalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.48f))
+        VerticalDivider(Modifier.height(48.dp), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.48f))
         Deger(sag, sagDeger, Modifier.weight(1f).padding(start = 13.dp))
     }
 }
