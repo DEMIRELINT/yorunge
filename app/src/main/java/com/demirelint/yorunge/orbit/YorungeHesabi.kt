@@ -81,12 +81,24 @@ class YorungeHesabi private constructor(val kayit: YorungeKaydi, private val tle
     companion object {
         const val EKVATOR_KM = 6378.137
         private const val E2 = 0.00669437999014
+        private val ustelAlan = Regex("[ +\\-][0-9]{5}[+\\-][0-9]")
 
         fun olustur(kayit: YorungeKaydi): YorungeHesabi? = runCatching {
             val ilk = kayit.ilkSatir
             val ikinci = kayit.ikinciSatir
             require(satirGecerli(ilk, 1, kayit.no) && satirGecerli(ikinci, 2, kayit.no))
-            require(ilk.substring(20, 32).toDouble() in 1.0..<367.0)
+            require(kayit.kaynak.isNotBlank() && kayit.kaynak.length <= 80)
+            val yil = ilk.substring(18, 20).toInt()
+            val tamYil = if (yil < 57) 2000 + yil else 1900 + yil
+            val gunSayisi = java.time.Year.of(tamYil).length()
+            require(ilk.substring(20, 32).toDouble() in 1.0..<(gunSayisi + 1.0))
+            // Java okuyucu boş veya bozuk sayıları sıfıra çevirebilir. Önce doğrula.
+            require(ilk.substring(33, 43).trim().toDouble().isFinite())
+            require(ustelAlan.matches(ilk.substring(44, 52)))
+            require(ustelAlan.matches(ilk.substring(53, 61)))
+            for (indis in listOf(17, 34, 43)) {
+                require(ikinci.substring(indis, indis + 8).trim().toDouble() in 0.0..<360.0)
+            }
             require(ikinci.substring(8, 16).trim().toDouble() in 0.0..180.0)
             require(ikinci.substring(26, 33).all { it.isDigit() })
             require(ikinci.substring(52, 63).trim().toDouble() in 0.1..18.0)

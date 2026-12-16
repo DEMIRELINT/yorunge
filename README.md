@@ -25,6 +25,19 @@ yaklaşık tur süresini ve hesabın dayandığı referans zamanını inceleyin.
 - Saatler UTC olarak gösterilir. Arka plana alınan simülasyon duraklar.
   Yörünge hızı kilometre/saniye cinsindendir.
 
+## Yörünge verilerini yenileme
+
+İlk açılışta internet gerekmez. **Ayarlar ve hakkında → Verileri yenile**
+ile SatNOGS verilerini elle güncelleyebilirsiniz. Hesap bilgisi veya konum
+izni gerekmez. Katalogdaki uydulara ait daha yeni ve geçerli kayıtlar
+cihaza yazılır. İndirme başarısız olduğunda mevcut veriler korunur.
+
+Paneldeki referans zamanı yörünge kaydına aittir. Ayarlarda gösterilen
+son başarılı kayıt ise yeni verinin cihaza yazıldığı andır. Hesap anıyla
+referans zamanı arasındaki fark yedi güne ulaştığında bir uyarı görünür.
+**Veri zamanına git** o ana geçip simülasyonu duraklatır. Uygulama eğitim
+amaçlıdır. Veri yaşı ve manevralar konum tahminini etkileyebilir.
+
 ## Teknolojiler
 
 - Kotlin 2.2.20, Jetpack Compose ve Material 3
@@ -32,6 +45,7 @@ yaklaşık tur süresini ve hesabın dayandığı referans zamanını inceleyin.
 - Android 8.0 (API 26) ve üzeri, OpenGL ES 2.0
 - SGP4 ile cihazda hesaplama, JSON ile çevrimdışı başlangıç
 - Favoriler için Jetpack DataStore
+- Elle yenileme için Retrofit, Gson ve Android AtomicFile
 
 ## Kurulum ve çalıştırma
 

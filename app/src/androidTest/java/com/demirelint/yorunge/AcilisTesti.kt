@@ -39,11 +39,13 @@ class AcilisTesti {
     @Test
     fun bilgiPenceresiYenidenOlusturmadaKorunur() {
         ekran.waitUntil(5000) { ekran.onAllNodesWithText("ISS").fetchSemanticsNodes().isNotEmpty() }
-        ekran.onNodeWithContentDescription("Yörünge türleri").performClick()
+        ekran.onNodeWithContentDescription("Ayarlar ve hakkında").performClick()
+        ekran.onNodeWithText("Yörünge türleri").performScrollTo().performClick()
         ekran.activityRule.scenario.recreate()
         ekran.onNodeWithText("LEO", substring = true).assertExists()
         ekran.onNodeWithText("Kapat").performClick()
         ekran.onNodeWithText("Kapat").assertDoesNotExist()
+        ekran.onNodeWithContentDescription("Geri").performClick()
         ekran.onNodeWithText("Yörünge").assertIsDisplayed()
     }
 }

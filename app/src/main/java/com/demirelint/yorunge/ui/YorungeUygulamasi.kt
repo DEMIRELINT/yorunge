@@ -15,11 +15,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.demirelint.yorunge.R
 
+private enum class Ekran { KESIF, KATALOG, AYARLAR }
+
 @Composable
 fun YorungeUygulamasi(model: YorungeViewModel) {
     val durum by model.durum.collectAsStateWithLifecycle()
-    var bilgiAcik by rememberSaveable { mutableStateOf(false) }
-    var katalogAcik by rememberSaveable { mutableStateOf(false) }
+    var ekran by rememberSaveable { mutableStateOf(Ekran.KESIF) }
+    val geri = { ekran = Ekran.KESIF }
+    BackHandler(ekran != Ekran.KESIF, onBack = geri)
     val kayit = rememberSaveableStateHolder()
     val mesajlar = remember { SnackbarHostState() }
     val hata = stringResource(R.string.favori_hatasi)
@@ -35,19 +38,19 @@ fun YorungeUygulamasi(model: YorungeViewModel) {
             when {
                 durum.okumaHatasi -> Text(stringResource(R.string.katalog_hatasi))
                 !durum.hazir -> CircularProgressIndicator()
-                katalogAcik -> kayit.SaveableStateProvider("katalog") {
-                    BackHandler { katalogAcik = false }
+                ekran == Ekran.AYARLAR -> AyarlarEkrani(durum, model::verileriYenile, geri)
+                ekran == Ekran.KATALOG -> kayit.SaveableStateProvider("katalog") {
                     KatalogEkrani(durum.uydular, durum.seciliNo, durum.favoriler,
                         model::favoriDegistir, sec = {
                             model.uyduSec(it)
-                            katalogAcik = false
-                        }, geri = { katalogAcik = false })
+                            geri()
+                        }, geri = geri)
                 }
                 else -> kayit.SaveableStateProvider("kesif") {
-                    KesifEkrani(durum, model, ara = { katalogAcik = true }, bilgiAc = { bilgiAcik = true })
+                    KesifEkrani(durum, model, ara = { ekran = Ekran.KATALOG },
+                        bilgiAc = { ekran = Ekran.AYARLAR })
                 }
             }
-            if (bilgiAcik) YorungeTurleri { bilgiAcik = false }
             SnackbarHost(mesajlar, Modifier.align(Alignment.BottomCenter))
         }
     }

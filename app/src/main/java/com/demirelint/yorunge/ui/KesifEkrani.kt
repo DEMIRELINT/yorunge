@@ -29,13 +29,13 @@ fun KesifEkrani(durum: EkranDurumu, model: YorungeViewModel, ara: () -> Unit, bi
             if (genis) {
                 Row {
                     Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxHeight())
-                    UyduPaneli(durum, model, ayrinti, { ayrinti = it },
+                    UyduPaneli(durum, model, ayrinti, { ayrinti = it }, ara, bilgiAc,
                         Modifier.width(panelGenisligi).align(Alignment.Bottom))
                 }
             } else {
                 Column {
                     Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxWidth())
-                    UyduPaneli(durum, model, ayrinti, { ayrinti = it },
+                    UyduPaneli(durum, model, ayrinti, { ayrinti = it }, ara, bilgiAc,
                         Modifier.fillMaxWidth().heightIn(max = sinir))
                 }
             }
@@ -67,7 +67,7 @@ private fun KesifBasligi(ara: () -> Unit, bilgiAc: () -> Unit) {
                 }
             }
             IconButton(onClick = bilgiAc) {
-                Icon(painterResource(R.drawable.bilgi), stringResource(R.string.turler))
+                Icon(painterResource(R.drawable.menu_dolu), stringResource(R.string.ayarlar))
             }
         }
     }

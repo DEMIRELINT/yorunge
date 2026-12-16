@@ -29,6 +29,8 @@ fun UyduPaneli(
     model: YorungeViewModel,
     acik: Boolean,
     genislet: (Boolean) -> Unit,
+    ara: () -> Unit,
+    kaynaklar: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val uydu = durum.secili ?: return
@@ -72,10 +74,24 @@ fun UyduPaneli(
                 }
             } else {
                 Text(stringResource(R.string.hesap_hatasi), color = MaterialTheme.colorScheme.error)
+                TextButton(onClick = ara) { Text(stringResource(R.string.baska_uydu)) }
+                TextButton(onClick = kaynaklar) { Text(stringResource(R.string.yenile)) }
+            }
+            if (durum.eskiVeri) {
+                Spacer(Modifier.height(10.dp))
+                Text(stringResource(R.string.eski_veri), color = MaterialTheme.colorScheme.primary)
+                TextButton(onClick = model::veriZamaninaGit) {
+                    Text(stringResource(R.string.veri_zamani))
+                }
             }
             Ayirici()
             ZamanKontrolu(durum, model::duraklatVeyaSurdur, model::hizSec, model::simdiyeDon)
-            if (acik) Ayrintilar(durum, uydu)
+            if (acik) {
+                Ayrintilar(durum, uydu)
+                OutlinedButton(onClick = kaynaklar, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.kaynaklar))
+                }
+            }
         }
     }
 }

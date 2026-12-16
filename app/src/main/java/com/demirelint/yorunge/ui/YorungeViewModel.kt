@@ -4,37 +4,14 @@ import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.demirelint.yorunge.data.FavoriDeposu
-import com.demirelint.yorunge.data.Uydu
 import java.io.IOException
 import com.demirelint.yorunge.data.UyduDeposu
-import com.demirelint.yorunge.orbit.Konum
-import com.demirelint.yorunge.orbit.Nokta
 import com.demirelint.yorunge.orbit.SimulasyonSaati
-import com.demirelint.yorunge.orbit.YorungeHesabi
+import com.demirelint.yorunge.data.YorungeVerisi
 import java.time.Instant
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-
-data class EkranDurumu(
-    val uydular: List<Uydu> = emptyList(),
-    val seciliNo: Int = 25544,
-    val saat: SimulasyonSaati = SimulasyonSaati(),
-    val an: Instant = Instant.now(),
-    val konumlar: Map<Int, Konum> = emptyMap(),
-    val iz: List<Nokta> = emptyList(),
-    val favoriler: Set<Int> = emptySet(),
-    val favoriHatasi: Boolean = false,
-    val referansAni: Instant? = null,
-    val kaynak: String? = null,
-    val turDakika: Double? = null,
-    val odakSayisi: Int = 0,
-    val hazir: Boolean = false,
-    val okumaHatasi: Boolean = false
-) {
-    val secili get() = uydular.find { it.no == seciliNo }
-    val konum get() = konumlar[seciliNo]
-}
 
 class YorungeViewModel(
     private val depo: UyduDeposu,
@@ -43,7 +20,7 @@ class YorungeViewModel(
     private val _durum = MutableStateFlow(EkranDurumu())
     val durum = _durum.asStateFlow()
 
-    private var hesaplar = emptyMap<Int, YorungeHesabi>()
+    private var veri = YorungeVerisi(emptyMap())
     private var saat = SimulasyonSaati()
     private var seciliNo = 25544
     private var odakSayisi = 0
@@ -59,8 +36,8 @@ class YorungeViewModel(
         viewModelScope.launch {
             try {
                 val uydular = withContext(Dispatchers.IO) { depo.katalogOku() }
-                hesaplar = withContext(Dispatchers.IO) { depo.yorungeleriOku() }
-                _durum.value = _durum.value.copy(uydular = uydular)
+                veri = withContext(Dispatchers.IO) { depo.yorungeleriOku() }
+                _durum.value = _durum.value.copy(uydular = uydular, sonKayit = veri.sonKayit)
                 hesaplamayiBaslat()
             } catch (iptal: CancellationException) {
                 throw iptal
@@ -114,6 +91,34 @@ class YorungeViewModel(
         hesaplamayiBaslat()
     }
 
+    fun veriZamaninaGit() {
+        val referans = _durum.value.referansAni ?: return
+        saat = SimulasyonSaati().duraklat(referans)
+        odakSayisi++
+        hesaplamayiBaslat()
+    }
+
+    fun verileriYenile() {
+        if (_durum.value.yenileme == Yenileme.SURUYOR) return
+        _durum.value = _durum.value.copy(yenileme = Yenileme.SURUYOR)
+        viewModelScope.launch {
+            try {
+                val yeni = withContext(Dispatchers.IO) { depo.yenile(veri) }
+                val adet = yeni.hesaplar.count { (no, hesap) -> veri.hesaplar[no] != hesap }
+                veri = yeni
+                _durum.value = _durum.value.copy(
+                    yenileme = if (adet > 0) Yenileme.GUNCELLENDI else Yenileme.AYNI,
+                    sonKayit = veri.sonKayit, guncellenen = adet
+                )
+                if (adet > 0) hesaplamayiBaslat()
+            } catch (iptal: CancellationException) {
+                throw iptal
+            } catch (hata: Exception) {
+                _durum.value = _durum.value.copy(yenileme = Yenileme.HATA)
+            }
+        }
+    }
+
     fun simdiyeDon() {
         saat = SimulasyonSaati()
         hesaplamayiBaslat()
@@ -125,7 +130,7 @@ class YorungeViewModel(
         if (!gorunur || _durum.value.uydular.isEmpty()) return
         val no = seciliNo
         val zaman = saat
-        val kayitlar = hesaplar
+        val kayitlar = veri.hesaplar
         val secili = kayitlar[no]
         hesapIsi = viewModelScope.launch {
             while (isActive) {
