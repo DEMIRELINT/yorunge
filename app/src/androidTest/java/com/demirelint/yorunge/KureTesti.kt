@@ -53,6 +53,24 @@ class KureTesti {
         assertEquals(58928, secilen)
     }
 
+    @Test fun ikiParmaklaBuyutVeDugmelerleSiniraUlas() {
+        ekran.setContent {
+            YorungeTemasi { Kure(EkranDurumu(), {}, Modifier.size(320.dp).testTag("kure")) }
+        }
+        val kure = ekran.onNodeWithTag("kure")
+        kure.performTouchInput {
+            pinch(center.copy(x = width * 0.35f), center.copy(x = width * 0.65f),
+                center.copy(x = width * 0.15f), center.copy(x = width * 0.85f))
+        }
+        val yakin = ekran.onNodeWithContentDescription("Yakınlaştır")
+        val uzak = ekran.onNodeWithContentDescription("Uzaklaştır")
+        // Yalnızca dört düğme basışı, başlangıç ölçeğinden üst sınıra ulaşamaz.
+        repeat(4) { yakin.performClick() }
+        yakin.assertIsNotEnabled()
+        uzak.performClick()
+        yakin.assertIsEnabled()
+    }
+
     @Test fun yorungeBasligaVePaneleTasmaz() {
         // Çizgiyi kürenin hem üstünden hem altından geçecek kadar uzun tut.
         val durum = EkranDurumu(iz = listOf(Nokta(0.0, -2.0, 1.0), Nokta(0.0, 2.0, 1.0)))

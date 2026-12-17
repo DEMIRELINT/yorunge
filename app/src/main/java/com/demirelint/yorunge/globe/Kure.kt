@@ -15,7 +15,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -26,17 +28,32 @@ import com.demirelint.yorunge.R
 import com.demirelint.yorunge.ui.EkranDurumu
 import kotlin.math.*
 
-private val kameraKaydi = listSaver<Kamera, Float>(
-    save = { listOf(it.enlem, it.boylam, it.olcek) },
-    restore = { Kamera(it[0], it[1], it[2]) }
+internal class KureBakisi(ilk: Kamera, secim: Int) {
+    val kamera = mutableStateOf(ilk)
+    val sonSecim = mutableIntStateOf(secim)
+}
+
+private val kameraKaydi = listSaver<KureBakisi, Number>(
+    save = { bakis ->
+        val k = bakis.kamera.value
+        listOf(k.enlem, k.boylam, k.olcek, bakis.sonSecim.intValue)
+    },
+    restore = { KureBakisi(Kamera(it[0].toFloat(), it[1].toFloat(), it[2].toFloat()), it[3].toInt()) }
 )
 
 @Composable
-fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifier) {
-    var kamera by rememberSaveable(stateSaver = kameraKaydi) {
-        mutableStateOf(durum.konum?.let { Kamera.odak(it, durum.iz) } ?: Kamera(0f, 0f, 0.88f))
-    }
-    var sonSecim by rememberSaveable { mutableIntStateOf(durum.odakSayisi) }
+internal fun kureBakisiniHatirla(durum: EkranDurumu) = rememberSaveable(saver = kameraKaydi) {
+    val kamera = durum.konum?.let { Kamera.odak(it, durum.iz) } ?: Kamera(0f, 0f, 0.88f)
+    KureBakisi(kamera, durum.odakSayisi)
+}
+
+@Composable
+internal fun Kure(
+    durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifier,
+    bakis: KureBakisi = kureBakisiniHatirla(durum)
+) {
+    var kamera by bakis.kamera
+    var sonSecim by bakis.sonSecim
     var odakIstendi by remember { mutableStateOf(false) }
     var dokunma by remember { mutableIntStateOf(0) }
     var yakinlar by remember { mutableStateOf(emptyList<Int>()) }
@@ -63,6 +80,13 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
         odakIstendi = false
     }
 
+    fun degistir(yeni: Kamera) {
+        odakIstendi = false
+        yakinlar = emptyList()
+        dokunma++
+        kamera = yeni
+    }
+
     val yakin = stringResource(R.string.yakinlastir)
     val uzak = stringResource(R.string.uzaklastir)
     val bati = stringResource(R.string.bati)
@@ -74,19 +98,17 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
         contentDescription = aciklama
         stateDescription = kameraDurumu
         customActions = listOf(
-            CustomAccessibilityAction(yakin) { kamera = kamera.hareket(0f, 0f, 1.4f); true },
-            CustomAccessibilityAction(uzak) { kamera = kamera.hareket(0f, 0f, 1f / 1.4f); true },
-            CustomAccessibilityAction(bati) { kamera = kamera.hareket(0.4f, 0f, 1f); true },
-            CustomAccessibilityAction(dogu) { kamera = kamera.hareket(-0.4f, 0f, 1f); true }
+            CustomAccessibilityAction(yakin) { degistir(kamera.yakinlastir(1.4f)); true },
+            CustomAccessibilityAction(uzak) { degistir(kamera.yakinlastir(1f / 1.4f)); true },
+            CustomAccessibilityAction(bati) { degistir(kamera.dondur(0.4f, 0f)); true },
+            CustomAccessibilityAction(dogu) { degistir(kamera.dondur(-0.4f, 0f)); true }
         )
     }
         .pointerInput(Unit) {
-            detectTransformGestures { _, kayma, yakinlik, _ ->
-                odakIstendi = false
-                yakinlar = emptyList()
-                dokunma++
-                val yaricap = min(size.width, size.height) * kamera.olcek / 2
-                kamera = kamera.hareket(kayma.x / yaricap, kayma.y / yaricap, yakinlik)
+            detectTransformGestures { merkez, kayma, yakinlik, _ ->
+                val yeni = kamera.olcekle(size, merkez, yakinlik)
+                val yaricap = min(size.width, size.height) * yeni.olcek / 2
+                degistir(yeni.dondur(kayma.x / yaricap, kayma.y / yaricap))
             }
         }.pointerInput(durum.odakSayisi) {
             var adaylar = emptyList<Int>()
@@ -95,10 +117,7 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
                 onPress = { yer ->
                     adaylar = kamera.dokunulanlar(guncel.konumlar, size, yer, density)
                 },
-                onDoubleTap = {
-                    yakinlar = emptyList()
-                    kamera = kamera.hareket(0f, 0f, 1.35f)
-                },
+                onDoubleTap = { degistir(kamera.olcekle(size, it, 1.6f)) },
                 onTap = {
                     if (adaylar.size == 1) sec(adaylar.first())
                     yakinlar = if (adaylar.size > 1) adaylar else emptyList()
@@ -113,6 +132,21 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
         } else {
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
                 contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+        }
+        Surface(
+            Modifier.align(Alignment.BottomStart).padding(12.dp),
+            shape = CircleShape, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)
+        ) {
+            Row {
+                IconButton(onClick = { degistir(kamera.yakinlastir(1f / 1.5f)) },
+                    enabled = kamera.olcek > Kamera.EN_UZAK) {
+                    Icon(painterResource(R.drawable.eksi), uzak)
+                }
+                IconButton(onClick = { degistir(kamera.yakinlastir(1.5f)) },
+                    enabled = kamera.olcek < Kamera.EN_YAKIN) {
+                    Icon(painterResource(R.drawable.arti), yakin)
+                }
+            }
         }
         FilledIconButton(
             onClick = { yakinlar = emptyList(); odakIstendi = true },
@@ -132,6 +166,11 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
             }
         }
     }
+}
+
+private fun Kamera.olcekle(boyut: IntSize, yer: Offset, oran: Float): Kamera {
+    val yaricap = min(boyut.width, boyut.height) * olcek / 2
+    return yakinlastir(oran, (yer.x - boyut.width / 2f) / yaricap, (boyut.height / 2f - yer.y) / yaricap)
 }
 
 @Composable

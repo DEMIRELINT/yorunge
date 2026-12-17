@@ -78,7 +78,7 @@
     <string name="aciklama">Yörünge, 30 uyduyu karşılaştırmak için konum ve hızı cihazında hesaplar. Değerler tahminidir. Uydu manevraları ve eski kayıtlar doğruluğu etkileyebilir.</string>
     <string name="saat_not">Simülasyon saati, incelediğin anı gösterir. Referans zamanı, hesabın dayandığı kaydın tarihidir. İki an arasında en az yedi gün varsa bir uyarı görürsün. Tüm saatler UTC’dir.</string>
     <string name="kaynak_not">SatNOGS DB listesinden seçilen yörünge kayıtları JSON biçimine dönüştürüldü. İlk pakette İTÜpSAT1 kaydı CalPoly, diğerleri USSPACECOM ve Space-Track.org kaynaklıdır.</string>
-    <string name="doku_not">Dünya yüzeyi Reto Stöckli ve NASA/GSFC’ye aittir. Solar System Scope bulut ve gece dokuları yüzeyle birleştirilir. Bulutlar ve aydınlatma görsel amaçlıdır.</string>
+    <string name="doku_not">Solar System Scope yüzey ve bulut haritaları 4K boyutuna küçültülüp gece dokusuyla birleştirilir. Işık ve bulutlar güncel hava durumunu göstermez.</string>
     <string name="sgp4_not">Konum hesabında A. Holinch’in SGP4 Java uygulaması kullanılır. Tarih okuma işlemi cihazın saat dilimini koruyacak şekilde düzenlendi.</string>
     <string name="gorev_kaynagi">%1$s görev kaynağı</string>
     <string name="baglanti_hatasi">Bağlantı açılamadı.</string>

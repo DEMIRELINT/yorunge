@@ -51,7 +51,6 @@ fun AyarlarEkrani(durum: EkranDurumu, yenile: () -> Unit, geri: () -> Unit) {
             Baglanti("SatNOGS DB", "https://db.satnogs.org/about/")
             Baglanti("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/")
             Text(stringResource(R.string.doku_not))
-            Baglanti("NASA · Blue Marble", "https://svs.gsfc.nasa.gov/2915/")
             Baglanti("Solar System Scope", "https://www.solarsystemscope.com/textures/")
             Baglanti("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")
             Text(stringResource(R.string.model_not))

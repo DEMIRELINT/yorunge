@@ -4,7 +4,8 @@
 
 Yörünge, uyduların Dünya çevresindeki hareketini incelemek için geliştirilen
 bir Android uygulamasıdır. Dünya'yı tek parmakla döndürün, iki parmakla
-yakınlaştırın. Uydu seçtiğinizde yörünge, irtifa ve hız aynı ana göre gösterilir.
+yakınlaştırın. Yüzeyde bir yere çift dokunarak da orayı büyütebilirsiniz.
+Uydu seçtiğinizde yörünge, irtifa ve hız aynı ana göre gösterilir.
 Hedef simgesi seçili uyduyu tekrar kadraja getirir. Konumlar tahminidir.
 
 ## Katalog ve favoriler
@@ -104,10 +105,10 @@ sonra 51850 (GOES-18) ile arama yapıp birer uydu seçin. İrtifa ve kamera
 
 ## Kaynaklar ve lisanslar
 
-- Dünya yüzeyi [Blue Marble](https://svs.gsfc.nasa.gov/2915/) (2048 × 1024),
-  Reto Stöckli, NASA/GSFC. Bulutlar ve gece ışıkları
-  [Solar System Scope](https://www.solarsystemscope.com/textures/) 2K Earth
-  Clouds ve Night Map, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Solar System Scope](https://www.solarsystemscope.com/textures/),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Earth Day Map
+  ve Earth Clouds 8K haritaları 4096 × 2048 boyutuna indirilip WebP olarak
+  saklandı. Gece ışıkları için Earth Night Map 2K kullanıldı.
   Dokular çizim sırasında renklendirilip birleştirilir. Aydınlatma ve bulutlar
   temsili olup güncel hava durumu göstermez.
 - [Uluslararası Uzay İstasyonu modeli](https://science.nasa.gov/resource/international-space-station-3d-model/),

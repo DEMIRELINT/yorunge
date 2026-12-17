@@ -15,6 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.demirelint.yorunge.R
 import com.demirelint.yorunge.globe.Kure
+import com.demirelint.yorunge.globe.kureBakisiniHatirla
 
 @Composable
 fun KesifEkrani(
@@ -22,6 +23,8 @@ fun KesifEkrani(
     ara: () -> Unit, bilgiAc: () -> Unit, yakinAc: () -> Unit
 ) {
     var ayrinti by rememberSaveable(durum.seciliNo) { mutableStateOf(false) }
+    // Panel yana taşındığında da kamera aynı bölgeyi göstersin.
+    val bakis = kureBakisiniHatirla(durum)
     BackHandler(ayrinti) { ayrinti = false }
     Column(Modifier.fillMaxSize()) {
         KesifBasligi(ara, bilgiAc)
@@ -31,13 +34,13 @@ fun KesifEkrani(
             val sinir = if (ayrinti) maxHeight * 0.77f else maxHeight * 0.65f
             if (genis) {
                 Row {
-                    Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxHeight())
+                    Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxHeight(), bakis)
                     UyduPaneli(durum, model, ayrinti, { ayrinti = it }, ara, bilgiAc, yakinAc,
                         Modifier.width(panelGenisligi).align(Alignment.Bottom))
                 }
             } else {
                 Column {
-                    Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxWidth())
+                    Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxWidth(), bakis)
                     UyduPaneli(durum, model, ayrinti, { ayrinti = it }, ara, bilgiAc, yakinAc,
                         Modifier.fillMaxWidth().heightIn(max = sinir))
                 }

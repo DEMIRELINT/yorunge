@@ -31,13 +31,40 @@ data class Kamera(val enlem: Float, val boylam: Float, val olcek: Float) {
         )
     }
 
-    fun hareket(dx: Float, dy: Float, yakinlik: Float) = Kamera(
-        (enlem + dy).coerceIn(-1.56f, 1.56f),
-        (boylam - dx) % (2f * PI.toFloat()),
-        (olcek * yakinlik).coerceIn(0.09f, 3.5f)
+    fun dondur(dx: Float, dy: Float) = copy(
+        enlem = (enlem + dy).coerceIn(-1.56f, 1.56f),
+        boylam = (boylam - dx) % (2f * PI.toFloat())
     )
 
+    // x ve y, ekran merkezine göre Dünya yarıçapı cinsinden dokunma noktasıdır.
+    fun yakinlastir(oran: Float, x: Float = 0f, y: Float = 0f): Kamera {
+        val yeni = copy(olcek = (olcek * oran).coerceIn(EN_UZAK, EN_YAKIN))
+        if (olcek == yeni.olcek || (x == 0f && y == 0f)) return yeni
+
+        // Piksel değişmeden kalır, yeni yarıçapa oranı değişir.
+        val x2 = x * olcek / yeni.olcek
+        val y2 = y * olcek / yeni.olcek
+        val r = x * x + y * y
+        val r2 = x2 * x2 + y2 * y2
+        if (r >= 1f || r2 >= 1f) return yeni // Boş uzayda merkezden büyüt.
+
+        // Ön yüzdeki noktayı bul. Dünya'yı, bu noktanın enlemi ve boylamı
+        // yakınlaştırmadan sonra da parmakların altında kalacak kadar döndür.
+        val z = sqrt(1f - r)
+        val kuzey = y * cosEnlem + z * sinEnlem
+        val ileri = z * cosEnlem - y * sinEnlem
+        val kalan = 1f - kuzey * kuzey - x2 * x2
+        if (kalan <= 0f) return yeni // Kutup çevresinde bu açı mümkün olmayabilir.
+        val yeniIleri = sqrt(kalan).withSign(ileri)
+        val enlem2 = atan2(kuzey, yeniIleri) - atan2(y2, sqrt(1f - r2))
+        val boylamFarki = atan2(x2, yeniIleri) - atan2(x, ileri)
+        return yeni.dondur(boylamFarki, enlem2 - enlem)
+    }
+
     companion object {
+        const val EN_UZAK = 0.09f
+        const val EN_YAKIN = 7f
+
         fun odak(konum: Konum, iz: List<Nokta>): Kamera {
             val uzaklik = 1.0 + konum.irtifaKm / YorungeHesabi.EKVATOR_KM
             if (uzaklik < 2 && iz.isNotEmpty()) {

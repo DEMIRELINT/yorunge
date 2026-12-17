@@ -29,8 +29,8 @@ void main() {
     // Sabit stüdyo ışığı ve bulutlar görsel amaçlıdır.
     float aydinlik = dot(n, isik);
     float gunduz = smoothstep(-0.13, 0.26, aydinlik);
-    vec3 renk = kara * vec3(1.04, 1.26, 1.14) + vec3(0.008, 0.085, 0.116);
-    renk = mix(renk, vec3(0.96, 0.98, 1.0), 0.98 * pow(yogunluk, 1.18));
+    vec3 renk = kara * vec3(1.03, 1.08, 1.09) + vec3(0.003, 0.038, 0.062);
+    renk = mix(renk, vec3(0.96, 0.98, 1.0), 0.94 * pow(yogunluk, 1.12));
     renk *= 0.13 + 0.92 * sqrt(max(0.0, aydinlik));
     renk += (1.0 - gunduz) * sehir * 0.85;
     float kenar = pow(1.0 - n.z, 3.0);

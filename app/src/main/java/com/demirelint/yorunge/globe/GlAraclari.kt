@@ -64,7 +64,20 @@ fun programHazirla(tepeKodu: String, renkKodu: String, vararg alanlar: String): 
 fun AssetManager.metin(dosya: String) = open(dosya).bufferedReader().use { it.readText() }
 
 fun AssetManager.dokuYukle(dosya: String, sira: Int = 0, tekrar: Boolean = false): Int {
-    val resim = open(dosya).use(BitmapFactory::decodeStream)
+    // Eski cihazlarda desteklenmeyen bir dokuyu GPU'ya göndermeden önce küçült.
+    val sinir = IntArray(1)
+    glGetIntegerv(GL_MAX_TEXTURE_SIZE, sinir, 0)
+    val ayar = BitmapFactory.Options()
+    if (sinir[0] in 1 until 4096) {
+        ayar.inJustDecodeBounds = true
+        open(dosya).use { BitmapFactory.decodeStream(it, null, ayar) }
+        ayar.inJustDecodeBounds = false
+        ayar.inSampleSize = 1
+        while (maxOf(ayar.outWidth, ayar.outHeight) / ayar.inSampleSize > sinir[0]) {
+            ayar.inSampleSize *= 2
+        }
+    }
+    val resim = open(dosya).use { BitmapFactory.decodeStream(it, null, ayar) } ?: error(dosya)
     val id = IntArray(1)
     glGenTextures(1, id, 0)
     glActiveTexture(GL_TEXTURE0 + sira)

@@ -27,8 +27,8 @@ class DunyaCizici(
         )
         glEnableVertexAttribArray(0)
         glVertexAttribPointer(0, 2, GL_FLOAT, false, 0, koseler)
-        doku(0, "yuzey", "dunya.png")
-        doku(1, "bulut", "bulut.jpg")
+        doku(0, "yuzey", "dunya.webp")
+        doku(1, "bulut", "bulut.webp")
         doku(2, "gece", "gece.jpg")
     }
 
