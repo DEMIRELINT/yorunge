@@ -12,7 +12,10 @@ data class Uydu(
     val gorev: String,
     val digerAdlar: List<String>,
     val kaynak: String,
-    val tamAd: String? = null
+    val model: String,
+    val tamAd: String? = null,
+    val modelKaynagi: String? = null,
+    val onizlemeKaynagi: String? = null
 )
 
 // NORAD numarası, katalogla farklı kaynaklardan gelen yörünge verisini eşleştirir.

@@ -15,10 +15,12 @@ data class ModelBakisi(val yatay: Float = -22f, val dikey: Float = -32f, val olc
         ModelBakisi((yatay + dx) % 360, (dikey + dy) % 360, (olcek * oran).coerceIn(0.65f, 5f))
 }
 
-class IstasyonCizici(
+class ModelCizici(
     private val dosyalar: AssetManager,
+    model: String,
     private val ilkKare: () -> Unit
 ) : GLSurfaceView.Renderer {
+    private val klasor = "modeller/$model"
     @Volatile var kamera = ModelBakisi()
     private var hazir = false
     private var program = 0
@@ -38,24 +40,24 @@ class IstasyonCizici(
     override fun onSurfaceCreated(gl: GL10?, config: EGLConfig?) {
         arkaPlan = programHazirla(EKRAN_TEPE, dosyalar.metin("uzay.glsl") +
             "void main() { gl_FragColor = vec4(uzay(gl_FragCoord.xy), 1.0); }", "nokta")
-        program = programHazirla(dosyalar.metin("iss/istasyon.vert"),
-            dosyalar.metin("iss/istasyon.frag"), "nokta", "normal", "koordinat")
+        program = programHazirla(dosyalar.metin("model.vert"),
+            dosyalar.metin("model.frag"), "nokta", "normal", "koordinat")
         glEnableVertexAttribArray(0)
         glUniform1i(adres("doku"), 0)
         modeliYukle()
     }
 
     private fun modeliYukle() {
-        // NASA modelinin dönüşümleri önceden uygulandı. Telefonda yalnızca
+        // Modelin dönüşümleri önceden uygulandı. Telefonda yalnızca
         // her parçanın rengi, dokusu, köşeleri ve üçgen indisleri okunur.
-        val veri = ByteBuffer.wrap(dosyalar.open("iss/iss.bin").use { it.readBytes() })
+        val veri = ByteBuffer.wrap(dosyalar.open("$klasor/model.bin").use { it.readBytes() })
             .order(ByteOrder.LITTLE_ENDIAN)
         val dokular = mutableMapOf<Int, Int>()
         parcalar.clear()
         repeat(veri.int) {
             val no = veri.int
             val doku = if (no < 0) 0 else dokular.getOrPut(no) {
-                dosyalar.dokuYukle("iss/$no.webp", tekrar = true)
+                dosyalar.dokuYukle("$klasor/$no.webp", tekrar = true)
             }
             val renk = FloatArray(3) { veri.float }
             val koseSayisi = veri.int
@@ -84,7 +86,7 @@ class IstasyonCizici(
 
     override fun onDrawFrame(gl: GL10?) {
         val aci = kamera
-        // Önce yıldızlar, ardından derinlik testiyle istasyonun görünen yüzleri.
+        // Önce yıldızlar, ardından derinlik testiyle uydunun görünen yüzleri.
         glClear(GL_DEPTH_BUFFER_BIT)
         glDisable(GL_DEPTH_TEST)
         glUseProgram(arkaPlan)

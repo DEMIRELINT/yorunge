@@ -19,7 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.demirelint.yorunge.R
 import com.demirelint.yorunge.globe.CizimYuzeyi
-import com.demirelint.yorunge.globe.IstasyonCizici
+import com.demirelint.yorunge.globe.ModelCizici
 import com.demirelint.yorunge.globe.ModelBakisi
 import kotlin.math.min
 
@@ -29,11 +29,11 @@ private val bakisKaydi = listSaver<ModelBakisi, Float>(
 )
 
 @Composable
-fun YakinGorunum(geri: () -> Unit) {
+fun YakinGorunum(model: String, geri: () -> Unit) {
     val baglam = LocalContext.current
     var hazir by remember { mutableStateOf(false) }
     var kamera by rememberSaveable(stateSaver = bakisKaydi) { mutableStateOf(ModelBakisi()) }
-    val cizici = remember { IstasyonCizici(baglam.assets) { hazir = true } }
+    val cizici = remember(model) { ModelCizici(baglam.assets, model) { hazir = true } }
     val aciklama = stringResource(R.string.model_aciklama)
     val olcek = stringResource(R.string.model_olcegi, (kamera.olcek * 100).toInt())
     val saga = stringResource(R.string.saga)

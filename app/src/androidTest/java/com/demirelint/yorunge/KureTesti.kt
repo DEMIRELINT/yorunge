@@ -25,8 +25,8 @@ class KureTesti {
     @get:Rule val ekran = createComposeRule()
 
     @Test fun cakisanIkiNoktayiHaritadaAyirVeEtikettenSec() {
-        val tiangong = Uydu(48274, "Tiangong", "", "", "", "", "", emptyList(), "")
-        val pace = tiangong.copy(no = 58928, ad = "PACE")
+        val tiangong = Uydu(48274, "Tiangong", "", "", "", "", "", emptyList(), "", "tiangong")
+        val pace = tiangong.copy(no = 58928, ad = "PACE", model = "pace")
         val konum = Konum(0.0, 0.0, 420.0, 7.6, Nokta(0.0, 0.0, 1.0))
         val durum = EkranDurumu(
             uydular = listOf(tiangong, pace),

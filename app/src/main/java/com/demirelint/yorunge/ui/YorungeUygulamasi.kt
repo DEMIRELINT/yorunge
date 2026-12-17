@@ -38,7 +38,7 @@ fun YorungeUygulamasi(model: YorungeViewModel) {
             when {
                 durum.okumaHatasi -> Text(stringResource(R.string.katalog_hatasi))
                 !durum.hazir -> CircularProgressIndicator()
-                ekran == Ekran.YAKIN -> YakinGorunum(geri)
+                ekran == Ekran.YAKIN -> durum.secili?.let { YakinGorunum(it.model, geri) }
                 ekran == Ekran.AYARLAR -> AyarlarEkrani(durum, model::verileriYenile, geri)
                 ekran == Ekran.KATALOG -> kayit.SaveableStateProvider("katalog") {
                     KatalogEkrani(durum.uydular, durum.seciliNo, durum.favoriler,

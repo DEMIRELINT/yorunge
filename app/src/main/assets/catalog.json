@@ -13,7 +13,9 @@
       "International Space Station"
     ],
     "kaynak": "https://www.nasa.gov/international-space-station/zarya-module/",
-    "tamAd": "Uluslararası Uzay İstasyonu"
+    "tamAd": "Uluslararası Uzay İstasyonu",
+    "model": "iss",
+    "modelKaynagi": "https://science.nasa.gov/resource/international-space-station-3d-model/"
   },
   {
     "no": 48274,
@@ -29,7 +31,8 @@
       "Çin Uzay İstasyonu"
     ],
     "kaynak": "https://en.cmse.gov.cn/news/202105/t20210528_48002.html",
-    "tamAd": "Çin Uzay İstasyonu"
+    "tamAd": "Çin Uzay İstasyonu",
+    "model": "tiangong"
   },
   {
     "no": 39084,
@@ -40,7 +43,9 @@
     "tarih": "11.02.2013",
     "gorev": "Tarım alanları, ormanlar ve kentlerin değişimini görüntülemek.",
     "digerAdlar": [],
-    "kaynak": "https://science.nasa.gov/mission/landsat-8/"
+    "kaynak": "https://science.nasa.gov/mission/landsat-8/",
+    "model": "landsat8",
+    "modelKaynagi": "https://science.nasa.gov/3d-resources/landsat-8/"
   },
   {
     "no": 49260,
@@ -51,7 +56,9 @@
     "tarih": "27.09.2021",
     "gorev": "Kara yüzeyini görünür ve kızılötesi ışıkta izleyerek Landsat arşivini sürdürmek.",
     "digerAdlar": [],
-    "kaynak": "https://science.nasa.gov/mission/landsat-9/"
+    "kaynak": "https://science.nasa.gov/mission/landsat-9/",
+    "model": "landsat9",
+    "modelKaynagi": "https://science.nasa.gov/mission/landsat/outreach/landsat-9-3d-model/"
   },
   {
     "no": 33492,
@@ -64,7 +71,8 @@
     "digerAdlar": [
       "IBUKI"
     ],
-    "kaynak": "https://earth.jaxa.jp/en/research/projects/gosat/index.html"
+    "kaynak": "https://earth.jaxa.jp/en/research/projects/gosat/index.html",
+    "model": "gosat"
   },
   {
     "no": 27424,
@@ -75,7 +83,9 @@
     "tarih": "04.05.2002",
     "gorev": "Su buharı, bulutlar ve yağış üzerinden Dünya'nın su döngüsünü incelemek.",
     "digerAdlar": [],
-    "kaynak": "https://science.nasa.gov/mission/aqua/"
+    "kaynak": "https://science.nasa.gov/mission/aqua/",
+    "model": "aqua",
+    "modelKaynagi": "https://science.nasa.gov/3d-resources/aqua-c/"
   },
   {
     "no": 58928,
@@ -86,7 +96,8 @@
     "tarih": "08.02.2024",
     "gorev": "Okyanus rengini, mikroskobik deniz canlılarını ve atmosferdeki parçacıkları incelemek.",
     "digerAdlar": [],
-    "kaynak": "https://science.nasa.gov/mission/pace/"
+    "kaynak": "https://science.nasa.gov/mission/pace/",
+    "model": "pace"
   },
   {
     "no": 40376,
@@ -97,7 +108,9 @@
     "tarih": "31.01.2015",
     "gorev": "Toprak nemini ve yüzeyin donma veya çözülme durumunu belirlemek.",
     "digerAdlar": [],
-    "kaynak": "https://science.nasa.gov/mission/smap/"
+    "kaynak": "https://science.nasa.gov/mission/smap/",
+    "model": "smap",
+    "modelKaynagi": "https://smap.jpl.nasa.gov/resources/99/smap-3d-model/"
   },
   {
     "no": 36508,
@@ -108,7 +121,8 @@
     "tarih": "08.04.2010",
     "gorev": "Deniz buzunun kalınlığını ve kutup buz örtülerindeki değişimleri ölçmek.",
     "digerAdlar": [],
-    "kaynak": "https://esoc.esa.int/content/cryosat"
+    "kaynak": "https://esoc.esa.int/content/cryosat",
+    "model": "cryosat2"
   },
   {
     "no": 41240,
@@ -119,7 +133,9 @@
     "tarih": "17.01.2016",
     "gorev": "Deniz yüzeyinin yüksekliğini ölçerek deniz seviyesi değişimini izlemek.",
     "digerAdlar": [],
-    "kaynak": "https://science.nasa.gov/mission/jason-3/"
+    "kaynak": "https://science.nasa.gov/mission/jason-3/",
+    "model": "jason3",
+    "onizlemeKaynagi": "https://science.nasa.gov/multimedia/spacecraft-icons/"
   },
   {
     "no": 51850,
@@ -133,7 +149,9 @@
       "GOES-T",
       "GOES West"
     ],
-    "kaynak": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+    "kaynak": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites",
+    "model": "goesr",
+    "modelKaynagi": "https://science.nasa.gov/mission/goes-spacecraft-3d-model/"
   },
   {
     "no": 60133,
@@ -147,7 +165,9 @@
       "GOES-U",
       "GOES East"
     ],
-    "kaynak": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites"
+    "kaynak": "https://www.nesdis.noaa.gov/our-satellites/currently-flying/geostationary-satellites",
+    "model": "goesr",
+    "modelKaynagi": "https://science.nasa.gov/mission/goes-spacecraft-3d-model/"
   },
   {
     "no": 43013,
@@ -160,7 +180,9 @@
     "digerAdlar": [
       "JPSS-1"
     ],
-    "kaynak": "https://www.nesdis.noaa.gov/news/lift-noaas-jpss-1-heads-orbitnew-polar-satellite-will-improve-weather-forecasts-out-seven-days"
+    "kaynak": "https://www.nesdis.noaa.gov/news/lift-noaas-jpss-1-heads-orbitnew-polar-satellite-will-improve-weather-forecasts-out-seven-days",
+    "model": "noaa20",
+    "onizlemeKaynagi": "https://science.nasa.gov/multimedia/spacecraft-icons/"
   },
   {
     "no": 54234,
@@ -173,7 +195,9 @@
     "digerAdlar": [
       "JPSS-2"
     ],
-    "kaynak": "https://www.nesdis.noaa.gov/news/noaa-21-operational"
+    "kaynak": "https://www.nesdis.noaa.gov/news/noaa-21-operational",
+    "model": "noaa21",
+    "onizlemeKaynagi": "https://science.nasa.gov/multimedia/spacecraft-icons/"
   },
   {
     "no": 43689,
@@ -184,7 +208,9 @@
     "tarih": "07.11.2018",
     "gorev": "Atmosfer, okyanus ve kara verileriyle hava tahminlerini desteklemek.",
     "digerAdlar": [],
-    "kaynak": "https://blogs.esa.int/eolaunches/2018/11/07/metop-c-launched/"
+    "kaynak": "https://blogs.esa.int/eolaunches/2018/11/07/metop-c-launched/",
+    "model": "metopc",
+    "onizlemeKaynagi": "https://science.nasa.gov/multimedia/spacecraft-icons/"
   },
   {
     "no": 28474,
@@ -199,7 +225,8 @@
       "USA 180",
       "GPS IIR-13"
     ],
-    "kaynak": "https://www.gps.gov/space-segment"
+    "kaynak": "https://www.gps.gov/space-segment",
+    "model": "gps2r"
   },
   {
     "no": 38251,
@@ -213,7 +240,8 @@
       "BDS-2 MEO-4",
       "Compass M4"
     ],
-    "kaynak": "https://igs.org/mgex/constellations/"
+    "kaynak": "https://igs.org/mgex/constellations/",
+    "model": "beidou"
   },
   {
     "no": 40315,
@@ -229,7 +257,8 @@
       "GLONASS 802"
     ],
     "kaynak": "https://igs.org/mgex/metadata",
-    "tamAd": "GLONASS-K1 (Kosmos 2501)"
+    "tamAd": "GLONASS-K1 (Kosmos 2501)",
+    "model": "glonass"
   },
   {
     "no": 39152,
@@ -242,7 +271,8 @@
     "digerAdlar": [
       "TURKSAT 3U"
     ],
-    "kaynak": "https://usttl.itu.edu.tr/cubesats/turksat-3usat/"
+    "kaynak": "https://usttl.itu.edu.tr/cubesats/turksat-3usat/",
+    "model": "turksat3u"
   },
   {
     "no": 60472,
@@ -253,7 +283,8 @@
     "tarih": "16.08.2024",
     "gorev": "Uzak bölgelerdeki sensörlerden gelen küçük veri paketlerini uyduyla iletmek.",
     "digerAdlar": [],
-    "kaynak": "https://plan.space/global-satellite-iot-operator-plan-s-is-gearing-up-the-commercial-services-with-connecta-iot-network/"
+    "kaynak": "https://plan.space/global-satellite-iot-operator-plan-s-is-gearing-up-the-commercial-services-with-connecta-iot-network/",
+    "model": "connecta"
   },
   {
     "no": 43072,
@@ -264,7 +295,8 @@
     "tarih": "23.12.2017",
     "gorev": "Küresel uydu ağı üzerinden hareketli kullanıcılara ses ve veri bağlantısı sağlamak.",
     "digerAdlar": [],
-    "kaynak": "https://investor.iridium.com/12-22-2017-iridium-next-launch-campaign-reaches-its-halfway-point-with-a-fourth-successful-launch"
+    "kaynak": "https://investor.iridium.com/12-22-2017-iridium-next-launch-campaign-reaches-its-halfway-point-with-a-fourth-successful-launch",
+    "model": "iridium"
   },
   {
     "no": 43700,
@@ -277,7 +309,8 @@
     "digerAdlar": [
       "QO-100"
     ],
-    "kaynak": "https://www.eshailsat.qa/satellites/"
+    "kaynak": "https://www.eshailsat.qa/satellites/",
+    "model": "eshail2"
   },
   {
     "no": 44874,
@@ -288,7 +321,8 @@
     "tarih": "18.12.2019",
     "gorev": "Yıldızların önünden geçen ötegezegenlerin boyutlarını ölçmek.",
     "digerAdlar": [],
-    "kaynak": "https://www.esa.int/missions/about-us/directorates/science/cheops/cheops"
+    "kaynak": "https://www.esa.int/missions/about-us/directorates/science/cheops/cheops",
+    "model": "cheops"
   },
   {
     "no": 57800,
@@ -299,7 +333,8 @@
     "tarih": "06.09.2023",
     "gorev": "Uzaydaki çok sıcak gazların hareketini ve bileşimini X ışınlarıyla incelemek.",
     "digerAdlar": [],
-    "kaynak": "https://science.nasa.gov/mission/xrism/"
+    "kaynak": "https://science.nasa.gov/mission/xrism/",
+    "model": "xrism"
   },
   {
     "no": 29479,
@@ -312,7 +347,9 @@
     "digerAdlar": [
       "Solar-B"
     ],
-    "kaynak": "https://science.nasa.gov/mission/hinode/"
+    "kaynak": "https://science.nasa.gov/mission/hinode/",
+    "model": "hinode",
+    "onizlemeKaynagi": "https://science.nasa.gov/multimedia/spacecraft-icons/"
   },
   {
     "no": 39452,
@@ -323,7 +360,8 @@
     "tarih": "22.11.2013",
     "gorev": "Dünya'nın manyetik alanını ve zaman içindeki değişimini ölçmek.",
     "digerAdlar": [],
-    "kaynak": "https://esoc.esa.int/content/swarm"
+    "kaynak": "https://esoc.esa.int/content/swarm",
+    "model": "swarm"
   },
   {
     "no": 53105,
@@ -334,7 +372,8 @@
     "tarih": "13.07.2022",
     "gorev": "Yerden gönderilen lazer ışığını geri yansıtarak kütleçekimi araştırmalarına katkı sağlamak.",
     "digerAdlar": [],
-    "kaynak": "https://www.asi.it/en/earth-science/lares-2/"
+    "kaynak": "https://www.asi.it/en/earth-science/lares-2/",
+    "model": "lares2"
   },
   {
     "no": 35935,
@@ -345,7 +384,8 @@
     "tarih": "23.09.2009",
     "gorev": "Öğrencilerin geliştirdiği küp uydu alt sistemlerini uzayda denemek.",
     "digerAdlar": [],
-    "kaynak": "https://tubitak.gov.tr/sites/default/files/content_files/iletisim/tanitim_materyalleri/ardeb/basari_oykuleri/assets/basic-html/page100.html"
+    "kaynak": "https://tubitak.gov.tr/sites/default/files/content_files/iletisim/tanitim_materyalleri/ardeb/basari_oykuleri/assets/basic-html/page100.html",
+    "model": "itupsat1"
   },
   {
     "no": 39444,
@@ -358,7 +398,8 @@
     "digerAdlar": [
       "AO-73"
     ],
-    "kaynak": "https://funcube.org.uk/2016/11/21/ao73funcube-1-third-birthday/"
+    "kaynak": "https://funcube.org.uk/2016/11/21/ao73funcube-1-third-birthday/",
+    "model": "funcube1"
   },
   {
     "no": 26958,
@@ -369,6 +410,7 @@
     "tarih": "22.10.2001",
     "gorev": "Uydu üzerindeki otonom sistemleri sınamak ve Dünya'yı görüntülemek.",
     "digerAdlar": [],
-    "kaynak": "https://www.esa.int/articles/about-us/directorates/operations/proba-1-operations"
+    "kaynak": "https://www.esa.int/articles/about-us/directorates/operations/proba-1-operations",
+    "model": "proba"
   }
 ]

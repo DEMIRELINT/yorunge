@@ -97,7 +97,8 @@ seçili uyduyla zamanı birlikte günceller. Çizim ve bilgi paneli aynı sonucu
 İkinci komut için çalışan bir emülatör veya bağlı test cihazı gerekir.
 Windows'ta `./gradlew` yerine `gradlew.bat` kullanın.
 Birim testleri örnek yörüngeleri, saat geçişlerini, aramayı ve gelen verilerin
-doğrulanmasını sınar. Android testleri ağ hizmetine bağlanmadan çalışır.
+doğrulanmasını sınar. Model testleri geometriyi, dokuları ve ilk çizimi
+kontrol eder. Android testleri ağ hizmetine bağlanmadan çalışır.
 
 Manuel deneme için uçak modunda ISS'yi duraklatın. Önce 28474 (GPS BIIR-13),
 sonra 51850 (GOES-18) ile arama yapıp birer uydu seçin. İrtifa ve kamera
@@ -111,12 +112,9 @@ sonra 51850 (GOES-18) ile arama yapıp birer uydu seçin. İrtifa ve kamera
   saklandı. Gece ışıkları için Earth Night Map 2K kullanıldı.
   Dokular çizim sırasında renklendirilip birleştirilir. Aydınlatma ve bulutlar
   temsili olup güncel hava durumu göstermez.
-- [Uluslararası Uzay İstasyonu modeli](https://science.nasa.gov/resource/international-space-station-3d-model/),
-  NASA Visualization Technology Applications and Development (VTAD).
-  9 Eylül 2023 tarihli GLB dosyası eğitim amaçlı mobil kullanım için
-  dönüştürüldü. Parça konumları birleştirildi, köşeler 16 bit biçiminde,
-  renk dokuları WebP olarak saklandı. Model istasyonun güncel yönelimini
-  göstermez. [NASA kullanım koşulları](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+- [Uydu modelleri ve görsel kaynakları](GORSELLER.md) NASA'dan alınan yedi
+  uydunun modelini, 23 temsili modeli ve 30 önizlemenin kaynağını açıklar.
+  Model yönelimi ve ekrandaki boyutu görsel amaçlıdır.
 - [SatNOGS DB](https://db.satnogs.org/about/) yörünge verileri
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) ile dağıtılır.
   16 Aralık 2026 tarihli [TLE listesinden](https://db.satnogs.org/api/tle/?format=json)

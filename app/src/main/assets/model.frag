@@ -6,7 +6,12 @@ varying vec3 yon;
 varying vec2 uv;
 void main() {
     vec3 malzeme = renk;
-    if (dokulu) malzeme *= texture2D(doku, uv).rgb;
+    if (dokulu) {
+        vec4 ornek = texture2D(doku, uv);
+        // Ağ biçimli antenlerin saydam aralıklarından arkası görünsün.
+        if (ornek.a < 0.27) discard;
+        malzeme *= ornek.rgb;
+    }
     vec3 n = normalize(yon);
     if (!gl_FrontFacing) n = -n;
     vec3 isik = normalize(vec3(-0.48, 0.68, 0.78));
