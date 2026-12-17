@@ -1,10 +1,9 @@
 package com.demirelint.yorunge.globe
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.*
@@ -16,7 +15,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -42,12 +40,14 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
     var odakIstendi by remember { mutableStateOf(false) }
     var dokunma by remember { mutableIntStateOf(0) }
     var yakinlar by remember { mutableStateOf(emptyList<Int>()) }
+    BackHandler(yakinlar.isNotEmpty()) { yakinlar = emptyList() }
     val guncel by rememberUpdatedState(durum)
     val sec by rememberUpdatedState(uyduSec)
     val aciklama = stringResource(R.string.kure)
 
     LaunchedEffect(durum.odakSayisi, odakIstendi, dokunma) {
         if (sonSecim == durum.odakSayisi && !odakIstendi) return@LaunchedEffect
+        yakinlar = emptyList()
         sonSecim = durum.odakSayisi
         val bas = kamera
         val son = durum.konum?.let { Kamera.odak(it, durum.iz) } ?: return@LaunchedEffect
@@ -83,23 +83,25 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
         .pointerInput(Unit) {
             detectTransformGestures { _, kayma, yakinlik, _ ->
                 odakIstendi = false
+                yakinlar = emptyList()
                 dokunma++
                 val yaricap = min(size.width, size.height) * kamera.olcek / 2
                 kamera = kamera.hareket(kayma.x / yaricap, kayma.y / yaricap, yakinlik)
             }
-        }.pointerInput(Unit) {
-            val esik = 24.dp.toPx()
+        }.pointerInput(durum.odakSayisi) {
+            var adaylar = emptyList<Int>()
             detectTapGestures(
-                onDoubleTap = { kamera = kamera.hareket(0f, 0f, 1.35f) },
-                onTap = { dokunus ->
-                    val yaricap = min(size.width, size.height) * kamera.olcek / 2
-                    val merkez = Offset(size.width / 2f, size.height / 2f)
-                    val adaylar = guncel.konumlar.filterValues { konum ->
-                        val p = kamera.yansit(konum.nokta)
-                        val yer = merkez + Offset(p.x, -p.y) * yaricap
-                        p.kadrajda(yaricap, size.width, size.height) && (yer - dokunus).getDistance() <= esik
-                    }.keys.toList()
-                    if (adaylar.size == 1) sec(adaylar.first()) else yakinlar = adaylar
+                // Çift tıklama süresi beklenirken hareket eden noktanın yerini kaybetme.
+                onPress = { yer ->
+                    adaylar = kamera.dokunulanlar(guncel.konumlar, size, yer, density)
+                },
+                onDoubleTap = {
+                    yakinlar = emptyList()
+                    kamera = kamera.hareket(0f, 0f, 1.35f)
+                },
+                onTap = {
+                    if (adaylar.size == 1) sec(adaylar.first())
+                    yakinlar = if (adaylar.size > 1) adaylar else emptyList()
                 }
             )
         }
@@ -113,7 +115,7 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
                 contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         }
         FilledIconButton(
-            onClick = { odakIstendi = true },
+            onClick = { yakinlar = emptyList(); odakIstendi = true },
             modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp).size(48.dp),
             shape = CircleShape,
             colors = IconButtonDefaults.filledIconButtonColors(
@@ -123,24 +125,12 @@ fun Kure(durum: EkranDurumu, uyduSec: (Int) -> Unit, modifier: Modifier = Modifi
         ) {
             Icon(painterResource(R.drawable.odak), stringResource(R.string.odak))
         }
-    }
-    if (yakinlar.isNotEmpty()) {
-        AlertDialog(
-            onDismissRequest = { yakinlar = emptyList() },
-            title = { Text(stringResource(R.string.uydu_sec)) },
-            text = {
-                Column(Modifier.verticalScroll(rememberScrollState())) {
-                    durum.uydular.filter { it.no in yakinlar }.forEach { uydu ->
-                        TextButton(onClick = { uyduSec(uydu.no); yakinlar = emptyList() }) {
-                            Text(uydu.ad)
-                        }
-                    }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { yakinlar = emptyList() }) { Text(stringResource(R.string.kapat)) }
+        if (yakinlar.isNotEmpty()) {
+            UyduEtiketleri(durum, kamera, yakinlar) { no ->
+                yakinlar = emptyList()
+                uyduSec(no)
             }
-        )
+        }
     }
 }
 

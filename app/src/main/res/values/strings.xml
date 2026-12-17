@@ -8,7 +8,6 @@
     <string name="hesap_hatasi">Konum hesaplanamadı.</string>
     <string name="kure">Üç boyutlu Dünya. Döndürmek için sürükle, yakınlaştırmak için iki parmağını aç.</string>
     <string name="odak">Uyduya odaklan</string>
-    <string name="uydu_sec">Uydu seç</string>
     <string name="ara">Uydu ara</string>
     <string name="irtifa">İrtifa</string>
     <string name="hiz">Yörünge hızı</string>

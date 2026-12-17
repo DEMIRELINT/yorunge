@@ -12,6 +12,8 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import com.demirelint.yorunge.globe.Kure
+import com.demirelint.yorunge.data.Uydu
+import com.demirelint.yorunge.orbit.Konum
 import com.demirelint.yorunge.orbit.Nokta
 import com.demirelint.yorunge.ui.EkranDurumu
 import com.demirelint.yorunge.ui.YorungeTemasi
@@ -21,6 +23,35 @@ import org.junit.Test
 
 class KureTesti {
     @get:Rule val ekran = createComposeRule()
+
+    @Test fun cakisanIkiNoktayiHaritadaAyirVeEtikettenSec() {
+        val tiangong = Uydu(48274, "Tiangong", "", "", "", "", "", emptyList(), "")
+        val pace = tiangong.copy(no = 58928, ad = "PACE")
+        val konum = Konum(0.0, 0.0, 420.0, 7.6, Nokta(0.0, 0.0, 1.0))
+        val durum = EkranDurumu(
+            uydular = listOf(tiangong, pace),
+            konumlar = mapOf(tiangong.no to konum, pace.no to konum)
+        )
+        var secilen = 0
+        ekran.setContent {
+            YorungeTemasi { Kure(durum, { secilen = it }, Modifier.size(320.dp).testTag("kure")) }
+        }
+        val kure = ekran.onNodeWithTag("kure")
+        fun etiketleriAc() {
+            kure.performTouchInput { click(center) }
+            ekran.waitUntil(3000) { ekran.onAllNodesWithText("PACE").fetchSemanticsNodes().isNotEmpty() }
+            ekran.onNodeWithText("Tiangong").assertIsDisplayed()
+            ekran.onNode(isDialog()).assertDoesNotExist()
+        }
+        etiketleriAc()
+        androidx.test.espresso.Espresso.pressBack()
+        ekran.onNodeWithText("PACE").assertDoesNotExist()
+        assertEquals(0, secilen)
+        etiketleriAc()
+        ekran.onNodeWithText("PACE").performClick()
+        ekran.onNodeWithText("Tiangong").assertDoesNotExist()
+        assertEquals(58928, secilen)
+    }
 
     @Test fun yorungeBasligaVePaneleTasmaz() {
         // Çizgiyi kürenin hem üstünden hem altından geçecek kadar uzun tut.
