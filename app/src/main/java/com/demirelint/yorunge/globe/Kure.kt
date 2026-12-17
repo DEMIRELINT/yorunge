@@ -7,7 +7,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
@@ -19,11 +18,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import com.demirelint.yorunge.R
 import com.demirelint.yorunge.ui.EkranDurumu
 import kotlin.math.*
@@ -133,32 +130,10 @@ internal fun Kure(
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
                 contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         }
-        Surface(
-            Modifier.align(Alignment.BottomStart).padding(12.dp),
-            shape = CircleShape, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)
-        ) {
-            Row {
-                IconButton(onClick = { degistir(kamera.yakinlastir(1f / 1.5f)) },
-                    enabled = kamera.olcek > Kamera.EN_UZAK) {
-                    Icon(painterResource(R.drawable.eksi), uzak)
-                }
-                IconButton(onClick = { degistir(kamera.yakinlastir(1.5f)) },
-                    enabled = kamera.olcek < Kamera.EN_YAKIN) {
-                    Icon(painterResource(R.drawable.arti), yakin)
-                }
-            }
-        }
-        FilledIconButton(
-            onClick = { yakinlar = emptyList(); odakIstendi = true },
-            modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp).size(48.dp),
-            shape = CircleShape,
-            colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-                contentColor = MaterialTheme.colorScheme.onSurface
-            )
-        ) {
-            Icon(painterResource(R.drawable.odak), stringResource(R.string.odak))
-        }
+        KameraDugmeleri(kamera.olcek, Kamera.EN_UZAK, Kamera.EN_YAKIN,
+            yakinlik = { degistir(kamera.yakinlastir(it)) }, adim = 1.5f,
+            odakAdi = stringResource(R.string.odak),
+            odak = { yakinlar = emptyList(); odakIstendi = true })
         if (yakinlar.isNotEmpty()) {
             UyduEtiketleri(durum, kamera, yakinlar) { no ->
                 yakinlar = emptyList()

@@ -10,11 +10,6 @@ import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
 import kotlin.math.min
 
-data class ModelBakisi(val yatay: Float = -22f, val dikey: Float = -32f, val olcek: Float = 1f) {
-    fun hareket(dx: Float, dy: Float, oran: Float) =
-        ModelBakisi((yatay + dx) % 360, (dikey + dy) % 360, (olcek * oran).coerceIn(0.65f, 5f))
-}
-
 class ModelCizici(
     private val dosyalar: AssetManager,
     model: String,
@@ -100,9 +95,11 @@ class ModelCizici(
         glEnable(GL_DEPTH_TEST)
         glEnableVertexAttribArray(1)
         glEnableVertexAttribArray(2)
-        val olcek = (if (en > boy) 1.16f else 1.02f) / aci.olcek
+        val olcek = 1.13f / aci.olcek
         Matrix.orthoM(izdusum, 0, -en * olcek, en * olcek, -boy * olcek, boy * olcek, -3f, 3f)
-        Matrix.setRotateM(bakis, 0, 26f, 0f, 0f, 1f)
+        Matrix.setIdentityM(bakis, 0)
+        Matrix.translateM(bakis, 0, 2 * olcek * aci.x, -2 * olcek * aci.y, 0f)
+        Matrix.rotateM(bakis, 0, 26f, 0f, 0f, 1f)
         Matrix.rotateM(bakis, 0, aci.dikey, 1f, 0f, 0f)
         Matrix.rotateM(bakis, 0, aci.yatay, 0f, 1f, 0f)
         glUniformMatrix4fv(adres("bakis"), 1, false, bakis, 0)

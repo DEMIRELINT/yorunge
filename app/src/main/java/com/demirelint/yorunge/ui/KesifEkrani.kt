@@ -2,6 +2,7 @@ package com.demirelint.yorunge.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -20,29 +21,46 @@ import com.demirelint.yorunge.globe.kureBakisiniHatirla
 @Composable
 fun KesifEkrani(
     durum: EkranDurumu, model: YorungeViewModel,
-    ara: () -> Unit, bilgiAc: () -> Unit, yakinAc: () -> Unit
+    ara: () -> Unit, bilgiAc: () -> Unit
 ) {
-    var ayrinti by rememberSaveable(durum.seciliNo) { mutableStateOf(false) }
-    // Panel yana taşındığında da kamera aynı bölgeyi göstersin.
-    val bakis = kureBakisiniHatirla(durum)
-    BackHandler(ayrinti) { ayrinti = false }
+    val uydu = durum.secili ?: return
+    // Yatay ve dikey düzen aynı kamera bilgilerini kullanır.
+    val dunya = kureBakisiniHatirla(durum)
+    val bakis = modelBakisiniHatirla(uydu.no)
+    var ayrinti by key(uydu.no) { rememberSaveable { mutableStateOf(false) } }
+    var tamEkran by rememberSaveable { mutableStateOf(false) }
+    val kaydirma = key(uydu.no, ayrinti) { rememberScrollState() }
+    BackHandler(ayrinti) {
+        if (tamEkran) tamEkran = false else ayrinti = false
+    }
+
     Column(Modifier.fillMaxSize()) {
-        KesifBasligi(ara, bilgiAc)
+        if (!tamEkran) KesifBasligi(ara, bilgiAc)
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val genis = maxWidth >= 520.dp && maxWidth > maxHeight
-            val panelGenisligi = (maxWidth * 0.42f).coerceIn(280.dp, 430.dp)
-            val sinir = if (ayrinti) maxHeight * 0.77f else maxHeight * 0.65f
+            val sahne: @Composable (Modifier) -> Unit = { alan ->
+                if (ayrinti) {
+                    UyduModeli(uydu, bakis, tamEkran, { tamEkran = !tamEkran }, alan)
+                } else {
+                    Kure(durum, model::uyduSec, alan, dunya)
+                }
+            }
+            val panel: @Composable (Modifier) -> Unit = { alan ->
+                if (!tamEkran) {
+                    UyduPaneli(durum, model, ayrinti, { ayrinti = it }, ara, bilgiAc, kaydirma, alan)
+                }
+            }
             if (genis) {
+                val panelEni = (maxWidth * 0.42f).coerceIn(280.dp, 430.dp)
                 Row {
-                    Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxHeight(), bakis)
-                    UyduPaneli(durum, model, ayrinti, { ayrinti = it }, ara, bilgiAc, yakinAc,
-                        Modifier.width(panelGenisligi).align(Alignment.Bottom))
+                    sahne(Modifier.weight(1f).fillMaxHeight())
+                    panel(Modifier.width(panelEni).align(Alignment.Bottom))
                 }
             } else {
+                val sinir = maxHeight * if (ayrinti) 0.61f else 0.65f
                 Column {
-                    Kure(durum, model::uyduSec, Modifier.weight(1f).fillMaxWidth(), bakis)
-                    UyduPaneli(durum, model, ayrinti, { ayrinti = it }, ara, bilgiAc, yakinAc,
-                        Modifier.fillMaxWidth().heightIn(max = sinir))
+                    sahne(Modifier.weight(1f).fillMaxWidth())
+                    panel(Modifier.fillMaxWidth().heightIn(max = sinir))
                 }
             }
         }

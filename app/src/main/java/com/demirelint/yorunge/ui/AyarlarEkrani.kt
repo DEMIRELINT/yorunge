@@ -54,8 +54,12 @@ fun AyarlarEkrani(durum: EkranDurumu, yenile: () -> Unit, geri: () -> Unit) {
             Baglanti("Solar System Scope", "https://www.solarsystemscope.com/textures/")
             Baglanti("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/")
             Text(stringResource(R.string.model_not))
-            Baglanti(stringResource(R.string.model_kaynak),
-                "https://science.nasa.gov/resource/international-space-station-3d-model/")
+            durum.secili?.let { uydu ->
+                uydu.modelKaynagi?.let { Baglanti(stringResource(R.string.model_kaynak, uydu.ad), it) }
+                uydu.onizlemeKaynagi?.let { Baglanti(stringResource(R.string.cizim_kaynak, uydu.ad), it) }
+            }
+            Baglanti(stringResource(R.string.gorsel_kaynaklar),
+                "https://github.com/DEMIRELINT/yorunge/blob/main/GORSELLER.md")
             Text(stringResource(R.string.sgp4_not))
             Baglanti("SGP4 · Unlicense", "https://github.com/aholinch/sgp4")
         }

@@ -18,9 +18,12 @@ uyduların numaraları cihazda saklanır.
 Paneli yukarı çekin veya ok düğmesine dokunun. Ayrıntıda görevi, koordinatları,
 yaklaşık tur süresini ve hesabın dayandığı referans zamanını inceleyin.
 
-ISS ayrıntısında **Yakın görünüm** ile üç boyutlu istasyonu açın.
-Modeli sürükleyerek döndürün, iki parmakla veya + ve − düğmeleriyle
-yakınlaştırıp uzaklaştırın. Merkez düğmesi başlangıç açısına döner.
+Ayrıntılar açıldığında seçtiğiniz uydunun üç boyutlu modeli doğrudan görünür.
+Tek parmakla döndürün. İki parmakla büyütüp ilgilendiğiniz parçaya kaydırın.
+Sağ üstteki simge modeli tam ekrana taşır. + ve − düğmeleri yakınlığı,
+hedef düğmesi ilk görünümü ayarlar. Geri ile önce ayrıntılara, sonra
+Dünya'da bıraktığınız bölgeye dönersiniz. Katalogdaki tüm modeller
+çevrimdışı kullanılabilir.
 
 ## Zaman kontrolü
 

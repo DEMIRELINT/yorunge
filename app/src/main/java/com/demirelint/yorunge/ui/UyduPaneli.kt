@@ -31,13 +31,11 @@ fun UyduPaneli(
     genislet: (Boolean) -> Unit,
     ara: () -> Unit,
     kaynaklar: () -> Unit,
-    yakinAc: () -> Unit,
+    kaydirma: ScrollState,
     modifier: Modifier = Modifier
 ) {
     val uydu = durum.secili ?: return
     val konum = durum.konum
-    val kaydirma = rememberScrollState()
-    LaunchedEffect(acik, uydu.no) { kaydirma.scrollTo(0) }
     Surface(modifier, shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)) {
         Column(Modifier.verticalScroll(kaydirma).padding(horizontal = 20.dp).padding(bottom = 14.dp)) {
             Column(Modifier.fillMaxWidth().pointerInput(acik) {
@@ -64,6 +62,10 @@ fun UyduPaneli(
                 Text(uydu.tamAd ?: uydu.grup, style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            if (acik) {
+                Text(uydu.gorev, Modifier.padding(top = 10.dp),
+                    style = MaterialTheme.typography.bodyLarge)
+            }
             Spacer(Modifier.height(16.dp))
             if (konum != null) {
                 DegerCifti(stringResource(R.string.irtifa), "%,.0f km".format(Turkce, konum.irtifaKm),
@@ -88,14 +90,6 @@ fun UyduPaneli(
             Ayirici()
             ZamanKontrolu(durum, model::duraklatVeyaSurdur, model::hizSec, model::simdiyeDon)
             if (acik) {
-                if (uydu.no == 25544) {
-                    OutlinedButton(onClick = yakinAc, modifier = Modifier.fillMaxWidth()
-                        .padding(top = 10.dp).heightIn(min = 48.dp)) {
-                        Icon(painterResource(R.drawable.kup), null)
-                        Spacer(Modifier.width(10.dp))
-                        Text(stringResource(R.string.yakin_gorunum))
-                    }
-                }
                 Ayrintilar(durum, uydu)
                 OutlinedButton(onClick = kaynaklar, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.kaynaklar))
@@ -117,8 +111,7 @@ private fun Ayirici() {
 @Composable
 private fun Ayrintilar(durum: EkranDurumu, uydu: Uydu) {
     Ayirici()
-    Text(stringResource(R.string.gorevi), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-    Text(uydu.gorev, Modifier.padding(top = 6.dp, bottom = 12.dp))
+    Text(stringResource(R.string.uydu_bilgileri), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
     BilgiSatiri(R.string.kurum, uydu.kurum)
     BilgiSatiri(R.string.firlatma, uydu.tarih)
     BilgiSatiri(R.string.filtre_gorev, uydu.grup)
