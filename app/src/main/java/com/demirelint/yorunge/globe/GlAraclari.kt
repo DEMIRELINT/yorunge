@@ -14,8 +14,9 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.nio.FloatBuffer
 
-// Dünya ve yakın görünüm aynı yüzey yaşam döngüsünü kullanır.
+// Dünya ve uydu ayrıntısı aynı yüzey yaşam döngüsünü kullanır.
 @Composable
 fun CizimYuzeyi(cizici: GLSurfaceView.Renderer, guncelle: (GLSurfaceView) -> Unit) {
     val baglam = LocalContext.current
@@ -93,6 +94,17 @@ fun AssetManager.dokuYukle(dosya: String, sira: Int = 0, tekrar: Boolean = false
 }
 
 internal const val EKRAN_TEPE = "attribute vec2 nokta; void main() { gl_Position = vec4(nokta, 0.0, 1.0); }"
+
+// Modelden sonra tekrar Dünya veya yıldızlar çizileceğinde köşe düzenini geri kur.
+internal fun arkaPlaniCiz(koseler: FloatBuffer) {
+    glDisable(GL_DEPTH_TEST)
+    glBindBuffer(GL_ARRAY_BUFFER, 0)
+    glEnableVertexAttribArray(0)
+    glDisableVertexAttribArray(1)
+    glDisableVertexAttribArray(2)
+    glVertexAttribPointer(0, 2, GL_FLOAT, false, 0, koseler)
+    glDrawArrays(GL_TRIANGLE_STRIP, 0, 4)
+}
 
 internal fun ekranKoseleri() = ByteBuffer.allocateDirect(8 * 4).order(ByteOrder.nativeOrder())
         .asFloatBuffer().apply {

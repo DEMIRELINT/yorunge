@@ -8,6 +8,12 @@ yakınlaştırın. Yüzeyde bir yere çift dokunarak da orayı büyütebilirsini
 Uydu seçtiğinizde yörünge, irtifa ve hız aynı ana göre gösterilir.
 Hedef simgesi seçili uyduyu tekrar kadraja getirir. Konumlar tahminidir.
 
+Uzakta görünen noktalar, yakınlaştıkça uydu görsellerine dönüşür. Yeterli
+alan varsa seçili uydu büyütüldüğünde üç boyutlu çizilir. Seçili işarete
+bir kez dokunmak ayrıntıları açar. Başka bir uyduya dokunduğunuzda parmağınıza
+en yakın merkez seçilir. İki merkez ayırt edilemeyecek kadar yakınsa
+adları kürenin üzerinde ayrı ayrı görünür.
+
 ## Katalog ve favoriler
 
 **Uydu ara** ekranında 30 uyduyu ad, alternatif ad, NORAD numarası veya kuruluş

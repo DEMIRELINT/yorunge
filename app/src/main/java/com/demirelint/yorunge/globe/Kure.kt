@@ -16,8 +16,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.semantics.semantics
@@ -55,7 +57,11 @@ internal fun Kure(
     var dokunma by remember { mutableIntStateOf(0) }
     var yakinlar by remember { mutableStateOf(emptyList<Int>()) }
     BackHandler(yakinlar.isNotEmpty()) { yakinlar = emptyList() }
-    val guncel by rememberUpdatedState(durum)
+    var boyut by remember { mutableStateOf(IntSize.Zero) }
+    val yogunluk = LocalDensity.current.density
+    val isaretler = kamera.isaretler(durum.konumlar, durum.seciliNo, boyut, yogunluk)
+    val secili = isaretler.firstOrNull { it.no == durum.seciliNo }
+    val guncel by rememberUpdatedState(isaretler)
     val sec by rememberUpdatedState(uyduSec)
     val aciklama = stringResource(R.string.kure)
 
@@ -84,6 +90,17 @@ internal fun Kure(
         kamera = yeni
     }
 
+    fun olcekle(oran: Float, yer: Offset? = null): Kamera {
+        val uyduda = secili != null && (yer == null ||
+            (yer - secili.yer).getDistance() <= maxOf(24f * yogunluk, secili.cap / 2))
+        if (uyduda) return kamera.uyduyuKoru(durum.konum, oran)
+        if (yer == null) return kamera.yakinlastir(oran)
+        val yaricap = min(boyut.width, boyut.height) * kamera.olcek / 2
+        return kamera.yakinlastir(oran, (yer.x - boyut.width / 2f) / yaricap,
+            (boyut.height / 2f - yer.y) / yaricap)
+    }
+    val parmaklaOlcekle by rememberUpdatedState(::olcekle)
+
     val yakin = stringResource(R.string.yakinlastir)
     val uzak = stringResource(R.string.uzaklastir)
     val bati = stringResource(R.string.bati)
@@ -91,19 +108,19 @@ internal fun Kure(
     val kameraDurumu = stringResource(R.string.kamera_durum, (kamera.olcek * 100).roundToInt(),
         Math.toDegrees(kamera.enlem.toDouble()), Math.toDegrees(kamera.boylam.toDouble()))
     // Küre büyüdüğünde yörünge ve işaretler başlık veya panelin üzerine taşmasın.
-    Box(modifier.clipToBounds().semantics {
+    Box(modifier.clipToBounds().onSizeChanged { boyut = it }.semantics {
         contentDescription = aciklama
         stateDescription = kameraDurumu
         customActions = listOf(
-            CustomAccessibilityAction(yakin) { degistir(kamera.yakinlastir(1.4f)); true },
-            CustomAccessibilityAction(uzak) { degistir(kamera.yakinlastir(1f / 1.4f)); true },
+            CustomAccessibilityAction(yakin) { degistir(olcekle(1.5f)); true },
+            CustomAccessibilityAction(uzak) { degistir(olcekle(1f / 1.5f)); true },
             CustomAccessibilityAction(bati) { degistir(kamera.dondur(0.4f, 0f)); true },
             CustomAccessibilityAction(dogu) { degistir(kamera.dondur(-0.4f, 0f)); true }
         )
     }
         .pointerInput(Unit) {
             detectTransformGestures { merkez, kayma, yakinlik, _ ->
-                val yeni = kamera.olcekle(size, merkez, yakinlik)
+                val yeni = parmaklaOlcekle(yakinlik, merkez)
                 val yaricap = min(size.width, size.height) * yeni.olcek / 2
                 degistir(yeni.dondur(kayma.x / yaricap, kayma.y / yaricap))
             }
@@ -112,9 +129,9 @@ internal fun Kure(
             detectTapGestures(
                 // Çift tıklama süresi beklenirken hareket eden noktanın yerini kaybetme.
                 onPress = { yer ->
-                    adaylar = kamera.dokunulanlar(guncel.konumlar, size, yer, density)
+                    adaylar = guncel.dokunulanlar(yer, density)
                 },
-                onDoubleTap = { degistir(kamera.olcekle(size, it, 1.6f)) },
+                onDoubleTap = { degistir(parmaklaOlcekle(1.6f, it)) },
                 onTap = {
                     if (adaylar.size == 1) sec(adaylar.first())
                     yakinlar = if (adaylar.size > 1) adaylar else emptyList()
@@ -123,15 +140,21 @@ internal fun Kure(
         }
     ) {
         var hazir by remember { mutableStateOf(false) }
-        DunyaYuzeyi(kamera) { hazir = true }
+        val model = secili?.takeIf { it.ucBoyutlu }?.let { isaret ->
+            val ad = durum.secili?.model ?: return@let null
+            val p = kamera.yansit(durum.konum?.nokta ?: return@let null)
+            val bakis = ModelBakisi().dondur(p.x * 36f, -p.y * 36f)
+            KureModeli(ad, isaret.yer.x, isaret.yer.y, isaret.cap, bakis)
+        }
+        DunyaYuzeyi(Sahne(kamera, model)) { hazir = true }
         if (hazir) {
-            Isaretler(durum, kamera)
+            Isaretler(durum, kamera, isaretler)
         } else {
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
                 contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         }
         KameraDugmeleri(kamera.olcek, Kamera.EN_UZAK, Kamera.EN_YAKIN,
-            yakinlik = { degistir(kamera.yakinlastir(it)) }, adim = 1.5f,
+            yakinlik = { degistir(olcekle(it)) }, adim = 1.5f,
             odakAdi = stringResource(R.string.odak),
             odak = { yakinlar = emptyList(); odakIstendi = true })
         if (yakinlar.isNotEmpty()) {
@@ -143,19 +166,14 @@ internal fun Kure(
     }
 }
 
-private fun Kamera.olcekle(boyut: IntSize, yer: Offset, oran: Float): Kamera {
-    val yaricap = min(boyut.width, boyut.height) * olcek / 2
-    return yakinlastir(oran, (yer.x - boyut.width / 2f) / yaricap, (boyut.height / 2f - yer.y) / yaricap)
-}
-
 @Composable
-private fun DunyaYuzeyi(kamera: Kamera, ilkKare: () -> Unit) {
+private fun DunyaYuzeyi(sahne: Sahne, ilkKare: () -> Unit) {
     val baglam = LocalContext.current
     val cizici = remember { DunyaCizici(baglam.assets, ilkKare) }
     CizimYuzeyi(cizici) {
-        // Uydular hareket ettiğinde sabit kalan Dünya'yı yeniden çizmek gerekmez.
-        if (cizici.kamera != kamera) {
-            cizici.kamera = kamera
+        // Kamera ve yakın plandaki model sabitse Dünya'yı yeniden çizme.
+        if (cizici.sahne != sahne) {
+            cizici.sahne = sahne
             it.requestRender()
         }
     }

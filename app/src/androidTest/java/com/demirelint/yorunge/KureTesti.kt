@@ -11,7 +11,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
+import com.demirelint.yorunge.globe.Kamera
 import com.demirelint.yorunge.globe.Kure
+import com.demirelint.yorunge.globe.KureBakisi
 import com.demirelint.yorunge.data.Uydu
 import com.demirelint.yorunge.orbit.Konum
 import com.demirelint.yorunge.orbit.Nokta
@@ -69,6 +71,21 @@ class KureTesti {
         yakin.assertIsNotEnabled()
         uzak.performClick()
         yakin.assertIsEnabled()
+    }
+
+    @Test fun buyukModelinKenarinaDokununcaDaDogruUyduSecilir() {
+        val uydu = Uydu(25544, "ISS", "", "", "", "", "", emptyList(), "", "iss")
+        val konum = Konum(0.0, 0.0, 420.0, 7.6, Nokta(0.0, 0.0, 1.06))
+        val durum = EkranDurumu(uydular = listOf(uydu), konumlar = mapOf(uydu.no to konum))
+        val bakis = KureBakisi(Kamera(0f, 0f, 7f), 0)
+        var secilen = 0
+        ekran.setContent {
+            YorungeTemasi { Kure(durum, { secilen = it }, Modifier.size(320.dp).testTag("kure"), bakis) }
+        }
+        // Merkezden yaklaşık 45 dp uzakta, normal dokunma payının dışında.
+        ekran.onNodeWithTag("kure").performTouchInput { click(percentOffset(0.64f, 0.5f)) }
+        ekran.waitUntil(4000) { secilen == 25544 }
+        ekran.onNode(isDialog()).assertDoesNotExist()
     }
 
     @Test fun yorungeBasligaVePaneleTasmaz() {

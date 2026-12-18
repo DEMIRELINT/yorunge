@@ -1,10 +1,18 @@
 uniform vec2 boyut;
 uniform float yaricap;
+uniform vec3 uydu; // Seçili modelin ekran merkezi ve piksel yarıçapı
 uniform float boylam;
 uniform vec2 enlem;  // sinüs ve kosinüs
 uniform sampler2D yuzey;
 uniform sampler2D bulut;
 uniform sampler2D gece;
+
+// Açık renkli bulutların üstünde de modelin dış hatları görünsün.
+vec3 arkaPlan(vec3 renk) {
+    if (uydu.z <= 0.0) return renk;
+    float r = distance(gl_FragCoord.xy, uydu.xy) / uydu.z;
+    return mix(vec3(0.024, 0.075, 0.137), renk, 0.12 + 0.88 * smoothstep(0.92, 1.1, r));
+}
 
 void main() {
     // Görüş ışınının birim küreyle kesiştiği ön yüz, x² + y² + z² = 1.
@@ -13,7 +21,7 @@ void main() {
     vec3 isik = normalize(vec3(-0.57, 0.49, 0.73));
     if (r > 1.0) {
         float hale = exp(-42.0 * (r - 1.0)) * clamp(0.53 + dot(p, isik.xy), 0.13, 1.0);
-        gl_FragColor = vec4(uzay(gl_FragCoord.xy) + hale * vec3(0.12, 0.49, 0.91), 1.0);
+        gl_FragColor = vec4(arkaPlan(uzay(gl_FragCoord.xy) + hale * vec3(0.12, 0.49, 0.91)), 1.0);
         return;
     }
 
@@ -35,5 +43,5 @@ void main() {
     renk += (1.0 - gunduz) * sehir * 0.85;
     float kenar = pow(1.0 - n.z, 3.0);
     renk += vec3(0.21, 0.55, 0.96) * kenar * (0.36 + gunduz);
-    gl_FragColor = vec4(renk, 1.0);
+    gl_FragColor = vec4(arkaPlan(renk), 1.0);
 }

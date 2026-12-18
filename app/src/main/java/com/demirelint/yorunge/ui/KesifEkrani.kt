@@ -42,7 +42,9 @@ fun KesifEkrani(
                 if (ayrinti) {
                     UyduModeli(uydu, bakis, tamEkran, { tamEkran = !tamEkran }, alan)
                 } else {
-                    Kure(durum, model::uyduSec, alan, dunya)
+                    Kure(durum, { no ->
+                        if (no == uydu.no) ayrinti = true else model.uyduSec(no)
+                    }, alan, dunya)
                 }
             }
             val panel: @Composable (Modifier) -> Unit = { alan ->
