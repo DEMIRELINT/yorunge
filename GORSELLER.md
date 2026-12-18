@@ -72,5 +72,5 @@ edildi. Tümü saydam arka planla 256 × 256 piksel WebP biçimine getirildi.
 - Her `model.bin` dosyası little-endian bayt sırası kullanır. İlk değer parça
   sayısıdır. Her parçada doku numarası (düz renkte −1), üç renk bileşeni,
   köşe ve indis sayıları, köşe verisi ve üçgen indisleri bulunur.
-  [ModelCizici](app/src/main/java/com/demirelint/yorunge/globe/ModelCizici.kt)
-  bu sırayla okur.
+  [UyduCizimi.kt](app/src/main/kotlin/com/demirelint/yorunge/globe/UyduCizimi.kt)
+  bu verileri okuyup hem kürede hem ayrıntı ekranında aynı modeli çizer.

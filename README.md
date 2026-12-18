@@ -2,11 +2,56 @@
 
 **Üç Boyutlu Uydu Keşif ve Takip Uygulaması**
 
-Yörünge, uyduların Dünya çevresindeki hareketini incelemek için geliştirilen
-bir Android uygulamasıdır. Dünya'yı tek parmakla döndürün, iki parmakla
-yakınlaştırın. Yüzeyde bir yere çift dokunarak da orayı büyütebilirsiniz.
-Uydu seçtiğinizde yörünge, irtifa ve hız aynı ana göre gösterilir.
-Hedef simgesi seçili uyduyu tekrar kadraja getirir. Konumlar tahminidir.
+Yörünge, 30 uydunun Dünya çevresindeki hareketini inceleyebileceğiniz bir
+Android uygulamasıdır. Zamanı duraklatıp farklı uyduların irtifasını ve hızını
+aynı an için karşılaştırabilirsiniz. Konumlar cihazda hesaplanan tahminlerdir.
+
+**[Ana uygulama kodu (Kotlin)](app/src/main/kotlin/com/demirelint/yorunge)** ·
+**[Başlangıç dosyası (MainActivity.kt)](app/src/main/kotlin/com/demirelint/yorunge/MainActivity.kt)** ·
+[Kurulum](#kurulum-ve-çalıştırma) · [Testler](#kontroller) ·
+[Görsel kaynakları](GORSELLER.md)
+
+## Kodun düzeni
+
+Uygulama **Kotlin ve Jetpack Compose** ile geliştirildi. `MainActivity.kt`
+veri depolarını oluşturur ve arayüzü başlatır. [Uygulama kaynaklarında](app/src/main)
+`kotlin/com/demirelint/yorunge/` dizini, Kotlin dosyalarının başındaki
+`com.demirelint.yorunge` paket adına karşılık gelir.
+[java/sgp4](app/src/main/java/sgp4) yalnızca yörünge hesabında kullanılan
+üç Java dosyasını içerir.
+
+| Kotlin paketi | Görevi | İlk bakılacak dosya |
+| --- | --- | --- |
+| [ui](app/src/main/kotlin/com/demirelint/yorunge/ui) | Compose ekranları, uydu seçimi ve ekran durumu | [YorungeViewModel.kt](app/src/main/kotlin/com/demirelint/yorunge/ui/YorungeViewModel.kt) |
+| [data](app/src/main/kotlin/com/demirelint/yorunge/data) | JSON kayıtları, Retrofit ile yenileme ve DataStore ile favoriler | [UyduDeposu.kt](app/src/main/kotlin/com/demirelint/yorunge/data/UyduDeposu.kt) |
+| [orbit](app/src/main/kotlin/com/demirelint/yorunge/orbit) | Simülasyon saati, SGP4 çağrısı ve koordinat dönüşümü | [YorungeHesabi.kt](app/src/main/kotlin/com/demirelint/yorunge/orbit/YorungeHesabi.kt) |
+| [globe](app/src/main/kotlin/com/demirelint/yorunge/globe) | OpenGL ES ile Dünya ve modeller, kamera ve dokunma | [Kure.kt](app/src/main/kotlin/com/demirelint/yorunge/globe/Kure.kt) |
+
+### Bir uydu seçildiğinde ne olur?
+
+1. [KatalogEkrani.kt](app/src/main/kotlin/com/demirelint/yorunge/ui/KatalogEkrani.kt)
+   seçilen uydunun NORAD numarasını iletir. Örneğin GOES-18 için bu sayı `51850` olur.
+2. `YorungeViewModel` seçimi ve simülasyon saatini birlikte yönetir.
+   `YorungeHesabi`, kayıt zamanından itibaren geçen dakikayı Java kütüphanesine
+   verir. [TLE.java](app/src/main/java/sgp4/TLE.java) içindeki `getRV`,
+   [SGP4.java](app/src/main/java/sgp4/SGP4.java) üzerinden konum ve hız vektörlerini döndürür.
+   [ElsetRec.java](app/src/main/java/sgp4/ElsetRec.java) yörünge parametrelerini ve ara değerleri tutar.
+3. Kotlin bu vektörlerden enlem, boylam, irtifa ve hızı hesaplar.
+   [Bilgi paneli](app/src/main/kotlin/com/demirelint/yorunge/ui/UyduPaneli.kt)
+   ve [küredeki işaretler](app/src/main/kotlin/com/demirelint/yorunge/globe/Isaretler.kt)
+   aynı ana ait sonucu gösterir.
+
+[assets](app/src/main/assets) klasöründe [uydu kataloğu](app/src/main/assets/catalog.json),
+[yörünge kayıtları](app/src/main/assets/orbits.json), modeller, dokular ve GLSL
+gölgelendiricileri bulunur. [res](app/src/main/res) klasörü metinleri ve
+ikonları içerir. Uygulama bağımlılıkları [app/build.gradle.kts](app/build.gradle.kts)
+dosyasında tanımlıdır.
+
+## Dünya ve uydular
+
+Dünya'yı tek parmakla döndürün, iki parmakla yakınlaştırın. Yüzeyde bir yere
+çift dokunarak da orayı büyütebilirsiniz. Hedef simgesi seçili uyduyu tekrar
+kadraja getirir.
 
 Uzakta görünen noktalar, yakınlaştıkça uydu görsellerine dönüşür. Yeterli
 alan varsa seçili uydu büyütüldüğünde üç boyutlu çizilir. Seçili işarete
@@ -82,21 +127,12 @@ Terminalde derleme için Android SDK yolunun `ANDROID_HOME` değişkeninde
 veya yerel `local.properties` dosyasında tanımlı olması gerekir.
 APK, `app/build/outputs/apk/debug/app-debug.apk` konumunda oluşur.
 
-## Kodun düzeni
-
-Tek Activity, bir ViewModel ve bir uygulama modülü var.
-[MainActivity](app/src/main/java/com/demirelint/yorunge/MainActivity.kt)
-başlangıçta veri depolarını bağlar. [YorungeViewModel](app/src/main/java/com/demirelint/yorunge/ui/YorungeViewModel.kt)
-seçili uyduyla zamanı birlikte günceller. Çizim ve bilgi paneli aynı sonucu okur.
-
-| Paket | Sorumluluk |
-| --- | --- |
-| [ui](app/src/main/java/com/demirelint/yorunge/ui) | Keşif, katalog, ayrıntı paneli ve ayarlar |
-| [data](app/src/main/java/com/demirelint/yorunge/data) | Kayıtları okuma, favoriler ve yenileme |
-| [orbit](app/src/main/java/com/demirelint/yorunge/orbit) | UTC saati, SGP4 çağrısı, koordinatlar ve yörünge örnekleri |
-| [globe](app/src/main/java/com/demirelint/yorunge/globe) | Kamera, Dünya dokuları, çizgi ve işaretler |
-
 ## Kontroller
+
+[Birim testleri](app/src/test/kotlin/com/demirelint/yorunge) hesapları,
+simülasyon saatini, aramayı ve veri doğrulamayı bilgisayarda sınar.
+[Android testleri](app/src/androidTest/kotlin/com/demirelint/yorunge)
+ekranları, model çizimini ve cihazdaki kayıtları denetler.
 
 ```sh
 ./gradlew testDebugUnitTest lintDebug
@@ -105,9 +141,7 @@ seçili uyduyla zamanı birlikte günceller. Çizim ve bilgi paneli aynı sonucu
 
 İkinci komut için çalışan bir emülatör veya bağlı test cihazı gerekir.
 Windows'ta `./gradlew` yerine `gradlew.bat` kullanın.
-Birim testleri örnek yörüngeleri, saat geçişlerini, aramayı ve gelen verilerin
-doğrulanmasını sınar. Model testleri geometriyi, dokuları ve ilk çizimi
-kontrol eder. Android testleri ağ hizmetine bağlanmadan çalışır.
+Android testleri ağ hizmetine bağlanmadan çalışır.
 
 Manuel deneme için uçak modunda ISS'yi duraklatın. Önce 28474 (GPS BIIR-13),
 sonra 51850 (GOES-18) ile arama yapıp birer uydu seçin. İrtifa ve kamera
